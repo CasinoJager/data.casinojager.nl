@@ -1,0 +1,270 @@
+{
+  "schema_version": 1,
+  "market": "online-casino",
+  "table": "sites",
+  "release": "2026-12-10",
+  "count": 29,
+  "records": [
+    {
+      "id": "711.nl",
+      "names": ["711 Online Casino"],
+      "operator": "711-b-v",
+      "licence": "1976",
+      "deposit_methods": ["ideal", "mastercard", "paypal", "visa"],
+      "withdrawal_methods": null,
+      "payout_destination": "bankrekeningnummer waarmee je de laatste succesvolle storting hebt gedaan"
+    },
+    {
+      "id": "888.nl",
+      "names": ["888.nl Sport & Casino"],
+      "operator": "godwits-limited",
+      "licence": "3485",
+      "deposit_methods": null,
+      "withdrawal_methods": null,
+      "payout_destination": null
+    },
+    {
+      "id": "bet365.nl",
+      "names": ["bet365"],
+      "operator": "hillside-new-media-malta-plc",
+      "licence": "3598",
+      "deposit_methods": null,
+      "withdrawal_methods": null,
+      "payout_destination": null
+    },
+    {
+      "id": "betcity.nl",
+      "names": ["BetCity"],
+      "operator": "betent-b-v",
+      "licence": "3629",
+      "deposit_methods": null,
+      "withdrawal_methods": null,
+      "payout_destination": null
+    },
+    {
+      "id": "betmgm.nl",
+      "names": ["BetMGM"],
+      "operator": "21-heads-up-limited",
+      "licence": "2080",
+      "deposit_methods": ["ideal", "trustly"],
+      "withdrawal_methods": null,
+      "payout_destination": null
+    },
+    {
+      "id": "betnation.nl",
+      "names": ["Betnation"],
+      "operator": "smart-gaming-b-v",
+      "licence": "1949",
+      "deposit_methods": null,
+      "withdrawal_methods": null,
+      "payout_destination": null
+    },
+    {
+      "id": "bingoal.nl",
+      "names": ["Bingoal"],
+      "operator": "bingoal-nederland-b-v",
+      "licence": "3646",
+      "deposit_methods": null,
+      "withdrawal_methods": null,
+      "payout_destination": null
+    },
+    {
+      "id": "casino.toto.nl",
+      "names": ["TOTO Casino"],
+      "operator": "toto-online-b-v-onderdeel-van-nederlandse-loterij",
+      "licence": "3621",
+      "deposit_methods": ["ideal"],
+      "withdrawal_methods": null,
+      "payout_destination": null
+    },
+    {
+      "id": "casino777.nl",
+      "names": ["Casino777"],
+      "operator": "casino-de-spa",
+      "licence": "1832",
+      "deposit_methods": null,
+      "withdrawal_methods": null,
+      "payout_destination": null
+    },
+    {
+      "id": "circus.nl",
+      "names": ["Circus"],
+      "operator": "cortex-holding-s-a",
+      "licence": "1830",
+      "deposit_methods": null,
+      "withdrawal_methods": null,
+      "payout_destination": null
+    },
+    {
+      "id": "comeon.nl",
+      "names": ["ComeOn!"],
+      "operator": "tulipa-ent-limited",
+      "licence": "2165",
+      "deposit_methods": null,
+      "withdrawal_methods": null,
+      "payout_destination": null
+    },
+    {
+      "id": "fairplaycasino.nl",
+      "names": ["Fair Play Casino"],
+      "operator": "fpo-nederland-b-v",
+      "licence": "3657",
+      "deposit_methods": ["ideal"],
+      "withdrawal_methods": ["ideal"],
+      "payout_destination": null
+    },
+    {
+      "id": "getlucky.nl",
+      "names": ["GetLucky"],
+      "operator": "tulipa-ent-limited",
+      "licence": "2165",
+      "deposit_methods": null,
+      "withdrawal_methods": null,
+      "payout_destination": null
+    },
+    {
+      "id": "ggpoker.nl",
+      "names": ["GGPoker"],
+      "operator": "nsus-malta-limited",
+      "licence": "3661",
+      "deposit_methods": null,
+      "withdrawal_methods": null,
+      "payout_destination": null
+    },
+    {
+      "id": "hardrockcasino.nl",
+      "names": ["Hard Rock Casino"],
+      "operator": "icasino-b-v",
+      "licence": "2250",
+      "deposit_methods": ["ideal", "mastercard", "visa"],
+      "withdrawal_methods": null,
+      "payout_destination": null
+    },
+    {
+      "id": "hollandcasino.nl",
+      "names": ["Holland Casino Online"],
+      "operator": "holland-casino-n-v-250",
+      "licence": "3627",
+      "deposit_methods": null,
+      "withdrawal_methods": null,
+      "payout_destination": null
+    },
+    {
+      "id": "hommerson.nl",
+      "names": ["Hommerson"],
+      "operator": "h-online-b-v",
+      "licence": "1831",
+      "deposit_methods": null,
+      "withdrawal_methods": null,
+      "payout_destination": "geverifieerde tegenrekening"
+    },
+    {
+      "id": "jacks.nl",
+      "names": ["JACKS.NL"],
+      "operator": "joi-gaming-limited",
+      "licence": "3681",
+      "deposit_methods": null,
+      "withdrawal_methods": null,
+      "payout_destination": "Tegenrekening"
+    },
+    {
+      "id": "kansino.nl",
+      "names": ["Kansino"],
+      "operator": "play-north-limited",
+      "licence": "3609",
+      "deposit_methods": ["ideal"],
+      "withdrawal_methods": ["trustly"],
+      "payout_destination": "geverifieerde tegenrekening"
+    },
+    {
+      "id": "leovegas.nl",
+      "names": ["LeoVegas"],
+      "operator": "leovegas-gaming-p-l-c",
+      "licence": "1970",
+      "deposit_methods": ["ideal", "trustly"],
+      "withdrawal_methods": null,
+      "payout_destination": null
+    },
+    {
+      "id": "lucky7casino.nl",
+      "names": ["Lucky7Casino"],
+      "operator": "noord-zuid-alliantie-b-v",
+      "licence": "2287",
+      "deposit_methods": null,
+      "withdrawal_methods": null,
+      "payout_destination": null
+    },
+    {
+      "id": "nl.onecasino.com",
+      "names": ["OneCasino"],
+      "operator": "one-casino-limited",
+      "licence": "2161",
+      "deposit_methods": null,
+      "withdrawal_methods": null,
+      "payout_destination": null
+    },
+    {
+      "id": "starcasino.nl",
+      "names": ["Starcasino"],
+      "operator": "green-island-n-v",
+      "licence": "2389",
+      "deposit_methods": null,
+      "withdrawal_methods": null,
+      "payout_destination": null
+    },
+    {
+      "id": "tonybet.nl",
+      "names": ["Tonybet"],
+      "operator": "tonybet-ou",
+      "licence": "1729",
+      "deposit_methods": null,
+      "withdrawal_methods": null,
+      "payout_destination": null
+    },
+    {
+      "id": "unibet.nl",
+      "names": ["Unibet"],
+      "operator": "optdeck-service-limited",
+      "licence": "1730",
+      "deposit_methods": null,
+      "withdrawal_methods": null,
+      "payout_destination": null
+    },
+    {
+      "id": "vbet.nl",
+      "names": ["VBET"],
+      "operator": "scgo-limited",
+      "licence": "2187",
+      "deposit_methods": null,
+      "withdrawal_methods": null,
+      "payout_destination": null
+    },
+    {
+      "id": "winn-itt.nl",
+      "names": ["Winnitt"],
+      "operator": "toto-online-b-v-onderdeel-van-nederlandse-loterij",
+      "licence": "3621",
+      "deposit_methods": ["ideal"],
+      "withdrawal_methods": null,
+      "payout_destination": null
+    },
+    {
+      "id": "winz.nl",
+      "names": ["Winz"],
+      "operator": "orange-gaming-b-v",
+      "licence": "2439",
+      "deposit_methods": ["ideal"],
+      "withdrawal_methods": null,
+      "payout_destination": null
+    },
+    {
+      "id": "www.oranjepalace.nl",
+      "names": ["Oranje Palace"],
+      "operator": "holland-gaming-technology-ltd",
+      "licence": "1631",
+      "deposit_methods": null,
+      "withdrawal_methods": null,
+      "payout_destination": null
+    }
+  ]
+}

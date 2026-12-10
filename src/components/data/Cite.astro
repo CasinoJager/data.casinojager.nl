@@ -1,0 +1,37 @@
+---
+/** The Cite button of a page and the panel it opens, with ready-made citations. */
+import Code from '@/components/ui/Code.astro';
+import Icon from '@/components/ui/Icon.astro';
+import { citation } from '@/core/cite';
+import { useMessages, type Locale } from '@/i18n';
+
+interface Props {
+  lang: Locale;
+  /** What is cited, for example "Online casino: Sites". */
+  title: string;
+  release: string;
+}
+
+const { lang, title, release } = Astro.props;
+const m = useMessages(lang);
+const formats = citation({ title, path: Astro.url.pathname, release, source: m.cite.source });
+---
+
+<button type="button" class="button" popovertarget="cite">
+  <Icon name="cite" size={12} />
+  {m.cite.button}
+</button>
+<div class="cite" id="cite" popover>
+  <div class="panel__head">
+    <h2>{m.cite.title}</h2>
+    <button type="button" class="icon-action" popovertarget="cite" popovertargetaction="hide" aria-label={m.cite.close}>
+      <Icon name="close" size={14} />
+    </button>
+  </div>
+  <h3>{m.cite.short}</h3>
+  <Code text={formats.short} copyLabel={m.common.copy} />
+  <h3>{m.cite.text}</h3>
+  <Code text={formats.text} copyLabel={m.common.copy} />
+  <h3>{m.cite.bibtex}</h3>
+  <Code text={formats.bibtex} copyLabel={m.common.copy} />
+</div>

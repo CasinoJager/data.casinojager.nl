@@ -1,0 +1,20 @@
+/** Names of the symbols in src/assets/icons.svg. */
+export type IconName =
+  | 'licences'
+  | 'operators'
+  | 'sites'
+  | 'payments'
+  | 'overview'
+  | 'api'
+  | 'releases'
+  | 'about'
+  | 'cite'
+  | 'legal'
+  | 'search'
+  | 'filter'
+  | 'chevron'
+  | 'menu'
+  | 'close'
+  | 'alert'
+  | 'copy'
+  | 'open';

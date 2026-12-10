@@ -1,0 +1,19 @@
+---
+/** A licence holder in a sentence-like field: linked name, then country and register number. */
+import { country } from '@/core/format';
+import type { Locale } from '@/i18n';
+import { to } from '../links';
+import type { Operator } from '../schema';
+
+interface Props {
+  lang: Locale;
+  operator: Operator;
+}
+
+const { lang, operator } = Astro.props;
+---
+
+<span>
+  <a class="link" href={to(lang, 'operators', operator.id)}>{operator.legal_name}</a>
+  <span class="meta"> · {country(operator.country, lang)} · {operator.company_register_number}</span>
+</span>

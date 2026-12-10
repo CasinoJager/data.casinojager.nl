@@ -1,0 +1,26 @@
+---
+/** A page inside the frame of the site: header, tree on the left, content, footer. */
+import Footer from '@/components/shell/Footer.astro';
+import Header from '@/components/shell/Header.astro';
+import Sidebar from '@/components/shell/Sidebar.astro';
+import { useMessages } from '@/i18n';
+import Base, { type Props as BaseProps } from './Base.astro';
+
+interface Props extends BaseProps {
+  /** The page shown, for the tree: "about", "online-casino" or "online-casino/sites". */
+  active?: string;
+}
+
+const { active, ...document } = Astro.props;
+const { lang } = document;
+---
+
+<Base {...document}>
+  <a class="skip" href="#main">{useMessages(lang).site.skip}</a>
+  <Header lang={lang} />
+  <div class="layout">
+    <Sidebar lang={lang} active={active} />
+    <main class="main" id="main"><slot /></main>
+  </div>
+  <Footer lang={lang} />
+</Base>

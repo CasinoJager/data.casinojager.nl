@@ -1,0 +1,12 @@
+---
+/** Link to the page of a licence holder in the public register of the regulator. */
+import { bareUrl } from '@/core/format';
+
+interface Props {
+  url: string;
+}
+
+const { url } = Astro.props;
+---
+
+<a class="link" href={url} rel="external">{bareUrl(url)}</a>

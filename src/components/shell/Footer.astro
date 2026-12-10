@@ -1,0 +1,22 @@
+---
+/** Text only: what the site is, the licence of the data, and where to find help. */
+import { useMessages, type Locale } from '@/i18n';
+import { latestRelease } from '@/markets';
+import { site } from '@/site';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const m = useMessages(lang);
+---
+
+<footer class="footer">
+  <span class="footer__brand">© {latestRelease.slice(0, 4)} {site.name}</span>
+  <div class="footer__notes">
+    <span>{m.footer.note}</span>
+    <span>{m.footer.data}</span>
+    <span>{m.footer.help} · <a class="link" href={site.gamblingHelp.url} rel="external">{site.gamblingHelp.name}</a></span>
+  </div>
+</footer>

@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "market": "online-casino",
+  "table": "payment-methods",
+  "release": "2026-12-10",
+  "count": 5,
+  "records": [
+    {
+      "id": "ideal",
+      "name": "iDEAL",
+      "labels": ["iDEAL", "iDEAL | Wero"],
+      "deposit_sites": [
+        "711.nl",
+        "betmgm.nl",
+        "casino.toto.nl",
+        "fairplaycasino.nl",
+        "hardrockcasino.nl",
+        "kansino.nl",
+        "leovegas.nl",
+        "winn-itt.nl",
+        "winz.nl"
+      ],
+      "withdrawal_sites": ["fairplaycasino.nl"]
+    },
+    {
+      "id": "mastercard",
+      "name": "Mastercard",
+      "labels": ["Mastercard"],
+      "deposit_sites": ["711.nl", "hardrockcasino.nl"],
+      "withdrawal_sites": []
+    },
+    {
+      "id": "paypal",
+      "name": "PayPal",
+      "labels": ["PayPal"],
+      "deposit_sites": ["711.nl"],
+      "withdrawal_sites": []
+    },
+    {
+      "id": "trustly",
+      "name": "Trustly",
+      "labels": ["Trustly", "Trustly bankoverschrijving"],
+      "deposit_sites": ["betmgm.nl", "leovegas.nl"],
+      "withdrawal_sites": ["kansino.nl"]
+    },
+    {
+      "id": "visa",
+      "name": "Visa",
+      "labels": ["Visa"],
+      "deposit_sites": ["711.nl", "hardrockcasino.nl"],
+      "withdrawal_sites": []
+    }
+  ]
+}

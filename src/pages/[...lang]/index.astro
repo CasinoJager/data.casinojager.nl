@@ -1,0 +1,116 @@
+---
+/** Home of a language: the markets, the latest release, how to use the data. */
+import DataTable from '@/components/data/DataTable.astro';
+import Icon from '@/components/ui/Icon.astro';
+import Kv from '@/components/ui/Kv.astro';
+import Panel from '@/components/ui/Panel.astro';
+import Row from '@/components/ui/Row.astro';
+import Title from '@/components/ui/Title.astro';
+import { releaseChanges } from '@/core/api';
+import { number } from '@/core/format';
+import { files, pages } from '@/core/paths';
+import { catalog, marketDataset, publisher } from '@/core/structured';
+import { localeOf, localePaths, useMessages } from '@/i18n';
+import Page from '@/layouts/Page.astro';
+import { latestRelease, markets, planned, recordCount } from '@/markets';
+import { site } from '@/site';
+
+export const getStaticPaths = localePaths;
+
+const lang = localeOf(Astro.params.lang);
+const m = useMessages(lang);
+const h = m.home;
+
+const released = markets.filter((market) => market.release === latestRelease);
+const changes = released.map((market) => releaseChanges(market.id).get(latestRelease)).filter((change) => !!change);
+const added = changes.reduce((sum, change) => sum + change.added, 0);
+const removed = changes.reduce((sum, change) => sum + change.removed, 0);
+const changed = changes.reduce((sum, change) => sum + change.changed, 0);
+---
+
+<Page
+  lang={lang}
+  title={h.title}
+  description={h.description}
+  json={files.index()}
+  structured={[...publisher(lang), catalog(lang), ...markets.map((market) => marketDataset(lang, market))]}
+>
+  <Title title={h.title} lead={h.lead}>
+    <a class="button" slot="actions" href={files.index()}><code>index.json</code></a>
+  </Title>
+
+  <Panel title={h.markets} meta={h.marketsMeta}>
+    <DataTable lang={lang} label={h.markets} cols="minmax(0, 1fr) 96px 64px 80px 96px" tall>
+      <tr slot="head">
+        <th>{h.market}</th>
+        <th>{h.status}</th>
+        <th class="num">{m.common.tables}</th>
+        <th class="num">{m.common.records}</th>
+        <th>{m.common.release}</th>
+      </tr>
+      {
+        markets.map((market) => (
+          <tr>
+            <td class="c-title"><a class="name" href={pages.market(lang, market.id)}>{market.describe(lang).name}</a></td>
+            <td class="c-aside"><span class="tag tag--status">{m.status.published}</span></td>
+            <td class="num" data-label={m.common.tables.toLowerCase()}>{market.tables.length}</td>
+            <td class="num" data-label={m.common.records.toLowerCase()}>{number(recordCount(market), lang)}</td>
+            <td><code>{market.release}</code></td>
+          </tr>
+        ))
+      }
+      {
+        planned.map((id) => (
+          <tr>
+            <td class="c-title muted">{m.planned[id]}</td>
+            <td class="c-aside"><span class="tag">{m.status.planned}</span></td>
+            <td class="num"><span class="dash">–</span></td>
+            <td class="num"><span class="dash">–</span></td>
+            <td><span class="dash">–</span></td>
+          </tr>
+        ))
+      }
+    </DataTable>
+  </Panel>
+
+  <div class="grid-2">
+    <Panel title={h.latest}>
+      <a class="action" slot="meta" href={pages.project(lang, 'releases')}>
+        {h.allReleases}
+        <Icon name="chevron" size={12} />
+      </a>
+      <Kv narrow>
+        <Row label={m.common.release}><code>{latestRelease}</code></Row>
+        <Row label={m.common.contents}>
+          {
+            released.map((market) => (
+              <span>{h.contents(market.describe(lang).name, market.tables.length, number(recordCount(market), lang))}</span>
+            ))
+          }
+        </Row>
+        <Row label={h.changes}>{changes.length > 0 ? m.releases.changed(added, removed, changed) : m.releases.first}</Row>
+      </Kv>
+    </Panel>
+    <Panel title={h.use}>
+      <a class="action" slot="meta" href={pages.project(lang, 'api')}>
+        {m.project.api}
+        <Icon name="chevron" size={12} />
+      </a>
+      <Kv narrow>
+        <Row label={m.common.json}>
+          <span><a class="link" href={files.index()}><code>{files.index()}</code></a> {h.useJson}</span>
+        </Row>
+        <Row label={h.licence}>{h.licenceText}</Row>
+        <Row label={h.citeAs}>{site.name}, release {latestRelease}</Row>
+      </Kv>
+    </Panel>
+  </div>
+
+  <Panel title={h.about}>
+    <a class="action" slot="meta" href={pages.project(lang, 'about')}>
+      {h.readMore}
+      <Icon name="chevron" size={12} />
+    </a>
+    <p class="panel__text">{h.aboutText}</p>
+  </Panel>
+</Page>

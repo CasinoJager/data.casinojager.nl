@@ -1,0 +1,13 @@
+---
+/** One field of a `Kv` list. */
+interface Props {
+  label: string;
+}
+
+const { label } = Astro.props;
+---
+
+<div class="kv__row">
+  <dt>{label}</dt>
+  <dd><slot /></dd>
+</div>

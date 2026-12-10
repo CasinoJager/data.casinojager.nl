@@ -1,0 +1,70 @@
+---
+import DataTable from '@/components/data/DataTable.astro';
+import Num from '@/components/ui/Num.astro';
+import Panel from '@/components/ui/Panel.astro';
+import { files } from '@/core/paths';
+import type { Locale } from '@/i18n';
+import { MARKET, coverage, paymentMethods, sites } from '../../data';
+import { messages } from '../../i18n';
+import { to } from '../../links';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = messages(lang);
+const c = t.tables['payment-methods'];
+const rows = paymentMethods.records.toSorted(
+  (a, b) => b.deposit_sites.length - a.deposit_sites.length || a.name.localeCompare(b.name, lang),
+);
+const payouts = sites.records.filter((entry) => entry.payout_destination);
+---
+
+<Panel title={c.methods} meta={c.methodsMeta}>
+  <DataTable lang={lang} label={c.methods} cols="150px 70px 86px minmax(0, 1fr)">
+    <tr slot="head">
+      <th>{c.columns.method}</th>
+      <th class="num">{c.columns.deposits}</th>
+      <th class="num">{c.columns.withdrawals}</th>
+      <th>{c.columns.sites}</th>
+    </tr>
+    {
+      rows.map((row) => (
+        <tr>
+          <td class="c-title"><a class="name" href={to(lang, 'payment-methods', row.id)}>{row.name}</a></td>
+          <td class="num" data-label={c.columns.deposits.toLowerCase()}>
+            <Num lang={lang} value={row.deposit_sites.length} />
+          </td>
+          <td class="num" data-label={c.columns.withdrawals.toLowerCase()}>
+            <Num lang={lang} value={row.withdrawal_sites.length} />
+          </td>
+          <td class="c-sub text-2">{[...new Set([...row.deposit_sites, ...row.withdrawal_sites])].sort().join(', ')}</td>
+        </tr>
+      ))
+    }
+    <div class="panel__foot" slot="foot">
+      <span>{c.documented(coverage.deposit_methods, sites.count, coverage.withdrawal_methods)}</span>
+      <span class="end"><code>{files.table(MARKET, 'payment-methods')}</code></span>
+    </div>
+  </DataTable>
+</Panel>
+
+{
+  payouts.length > 0 && (
+    <Panel title={c.payout} meta={c.payoutMeta(payouts.length)}>
+      <DataTable lang={lang} label={c.payout} cols="150px minmax(0, 1fr)">
+        <tr slot="head">
+          <th>{t.tables.sites.columns.site}</th>
+          <th>{c.payoutColumn}</th>
+        </tr>
+        {payouts.map((entry) => (
+          <tr>
+            <td class="c-title"><a class="id" href={to(lang, 'sites', entry.id)}>{entry.id}</a></td>
+            <td class="c-sub wrap" lang="nl">{entry.payout_destination}</td>
+          </tr>
+        ))}
+      </DataTable>
+    </Panel>
+  )
+}

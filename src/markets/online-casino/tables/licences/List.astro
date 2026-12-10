@@ -1,0 +1,85 @@
+---
+import DataTable from '@/components/data/DataTable.astro';
+import { number } from '@/core/format';
+import { files } from '@/core/paths';
+import { useMessages, type Locale } from '@/i18n';
+import { MARKET, confirmed, daysLeft, endsSoon, licences, operator, release, termAgreement } from '../../data';
+import { messages } from '../../i18n';
+import { to } from '../../links';
+import SiteList from '../../parts/SiteList.astro';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const m = useMessages(lang);
+const t = messages(lang);
+const c = t.tables.licences;
+const rows = licences.records.toSorted((a, b) => a.valid_until.localeCompare(b.valid_until) || a.id.localeCompare(b.id));
+---
+
+<section class="panel">
+  <DataTable
+    lang={lang}
+    label={c.name}
+    cols="64px minmax(0, 1fr) 76px 76px 48px 74px 132px 120px"
+    colsMedium="64px minmax(0, 1fr) 76px 48px 74px 132px"
+    filter={c.filter}
+    total={c.count(rows.length)}
+    toggles={[
+      { flag: 'p2p', label: t.scopeShort['peer-to-peer'] },
+      { flag: 'soon', label: c.soon },
+      { flag: 'unconfirmed', label: c.unconfirmed },
+    ]}
+  >
+    <tr slot="head">
+      <th data-sort="number">{c.columns.licence}</th>
+      <th data-sort="text">{c.columns.holder}</th>
+      <th class="c-wide" data-sort="text">{c.columns.from}</th>
+      <th data-sort="text" aria-sort="ascending">{c.columns.until}</th>
+      <th class="num" data-sort="number">{c.columns.days}</th>
+      <th data-sort="text">{c.columns.decision}</th>
+      <th data-sort="text">{c.columns.scope}</th>
+      <th class="c-wide">{c.columns.sites}</th>
+    </tr>
+    {
+      rows.map((row) => {
+        const holder = operator(row.operator);
+        const soon = endsSoon(row);
+        const state = termAgreement(row);
+        const flags = [row.scope.includes('peer-to-peer') && 'p2p', soon && 'soon', !confirmed(row) && 'unconfirmed']
+          .filter(Boolean)
+          .join(' ');
+        return (
+          <tr data-search={`${row.id} ${holder.legal_name}`.toLowerCase()} data-flags={flags}>
+            <td class="c-title"><a class="id" href={to(lang, 'licences', row.id)}>{row.id}</a></td>
+            <td class="c-sub">{holder.legal_name}</td>
+            <td class="c-hide c-wide"><code>{row.valid_from}</code></td>
+            <td class="c-aside"><code class:list={{ attention: soon }}>{row.valid_until}</code></td>
+            <td class:list={['num', { attention: soon }]} data-value={daysLeft(row)} data-label={c.daysUnit}>
+              {number(daysLeft(row), lang)}
+            </td>
+            {
+              state === 'none' ? (
+                <td><span class="dash">–</span></td>
+              ) : (
+                <td class:list={{ attention: state !== 'same', 'c-hide': state === 'same' }} data-label={c.decisionUnit}>
+                  {c.decision[state]}
+                </td>
+              )
+            }
+            <td>{row.scope.map((scope) => t.scopeShort[scope]).join(', ')}</td>
+            <td class="c-wide"><SiteList ids={row.sites} /></td>
+          </tr>
+        );
+      })
+    }
+    <div class="panel__foot" slot="foot">
+      <span><b class="attention">{t.legend.red}</b> {t.legend.soon}, {t.legend.decision}</span>
+      <span>{t.legend.end}</span>
+      <span>{m.common.daysFrom(release)}</span>
+      <span class="end">{m.common.sameRows} <code>{files.table(MARKET, 'licences')}</code></span>
+    </div>
+  </DataTable>
+</section>

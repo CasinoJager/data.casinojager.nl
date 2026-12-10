@@ -1,0 +1,100 @@
+---
+/** Releases: every dated snapshot, and how snapshots work. */
+import DataTable from '@/components/data/DataTable.astro';
+import Kv from '@/components/ui/Kv.astro';
+import Panel from '@/components/ui/Panel.astro';
+import Row from '@/components/ui/Row.astro';
+import Title from '@/components/ui/Title.astro';
+import { releaseNotes } from '@/core/api';
+import { number } from '@/core/format';
+import { files, pages } from '@/core/paths';
+import { breadcrumbs, publisher, webPage } from '@/core/structured';
+import { localeOf, localePaths, useMessages } from '@/i18n';
+import Page from '@/layouts/Page.astro';
+import { marketName, markets } from '@/markets';
+
+export const getStaticPaths = localePaths;
+
+const lang = localeOf(Astro.params.lang);
+const m = useMessages(lang);
+const r = m.releases;
+const path = pages.project(lang, 'releases');
+
+/** Names come from the market definitions; a table that was withdrawn keeps its id. */
+const tableName = (market: string, id: string) =>
+  markets.find((entry) => entry.id === market)?.tables.find((table) => table.id === id)?.describe(lang).name ?? id;
+
+const releases = releaseNotes();
+const latest = releases[0];
+---
+
+<Page
+  lang={lang}
+  title={r.title}
+  description={r.lead}
+  active="releases"
+  json={files.releases()}
+  structured={[...publisher(lang), webPage(lang, path, r.title, r.lead), breadcrumbs([{ text: r.title, href: path }])]}
+>
+  <Title title={r.title} lead={r.lead}>
+    <Fragment slot="actions">
+      <a class="button" href={files.feed(lang)}><code>rss.xml</code></a>
+      <a class="button" href={files.releases()}><code>releases.json</code></a>
+    </Fragment>
+  </Title>
+
+  <Panel title={r.all} count={releases.length}>
+    <DataTable lang={lang} label={r.all} cols="100px minmax(0, 1fr) 72px 200px 190px">
+      <tr slot="head">
+        <th>{m.common.release}</th>
+        <th>{m.common.contents}</th>
+        <th class="num">{m.common.records}</th>
+        <th>{m.home.changes}</th>
+        <th>{r.files}</th>
+      </tr>
+      {
+        releases.map((release) => (
+          <tr id={release.date}>
+            <td class="c-title"><code>{release.date}</code></td>
+            <td class="c-sub">
+              {release.markets.map((market) => r.summary(marketName(market.id, lang), market.tables.length)).join('; ')}
+            </td>
+            <td class="num c-aside" data-label={m.common.records.toLowerCase()}>{number(release.records, lang)}</td>
+            <td>{release.changes ? r.changed(release.changes.added, release.changes.removed, release.changes.changed) : r.first}</td>
+            <td><code>/releases/{release.date}/</code></td>
+          </tr>
+        ))
+      }
+    </DataTable>
+  </Panel>
+
+  <div class="grid-2 grid-2--wide-first">
+    <Panel title={r.how}>
+      <Kv>{r.rows.map(([label, text]) => <Row label={label!}>{text}</Row>)}</Kv>
+    </Panel>
+    {
+      latest && (
+        <div class="stack">
+          {latest.markets.map((market) => (
+            <Panel title={latest.date} meta={marketName(market.id, lang)}>
+              <DataTable lang={lang} label={latest.date} cols="minmax(0, 1fr) 80px" cards={false}>
+                <tr slot="head">
+                  <th>{m.common.table}</th>
+                  <th class="num">{m.common.records}</th>
+                </tr>
+                {market.tables.map((table) => (
+                  <tr>
+                    <td>
+                      <a class="name" href={files.snapshot(latest.date, market.id, table.id)}>{tableName(market.id, table.id)}</a>
+                    </td>
+                    <td class="num">{number(table.count, lang)}</td>
+                  </tr>
+                ))}
+              </DataTable>
+            </Panel>
+          ))}
+        </div>
+      )
+    }
+  </div>
+</Page>

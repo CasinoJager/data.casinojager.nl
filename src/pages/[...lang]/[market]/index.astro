@@ -1,0 +1,38 @@
+---
+/** Overview of a market: its tables, then the panels the market itself provides. */
+import TablesPanel from '@/components/data/TablesPanel.astro';
+import Title from '@/components/ui/Title.astro';
+import { files, pages } from '@/core/paths';
+import { breadcrumbs, marketDataset, publisher } from '@/core/structured';
+import { localeOf, localeParam, locales, useMessages } from '@/i18n';
+import Page from '@/layouts/Page.astro';
+import { findMarket, markets } from '@/markets';
+
+export const getStaticPaths = () =>
+  locales.flatMap((lang) => markets.map((market) => ({ params: { lang: localeParam(lang), market: market.id } })));
+
+const lang = localeOf(Astro.params.lang);
+const market = findMarket(Astro.params.market);
+const m = useMessages(lang);
+const about = market.describe(lang);
+const { Overview } = market;
+---
+
+<Page
+  lang={lang}
+  title={about.name}
+  description={about.description}
+  active={market.id}
+  json={files.market(market.id)}
+  structured={[
+    ...publisher(lang),
+    marketDataset(lang, market),
+    breadcrumbs([{ text: about.name, href: pages.market(lang, market.id) }]),
+  ]}
+>
+  <Title title={about.name} tag={m.status.published} lead={about.lead}>
+    <a class="button" slot="actions" href={files.market(market.id)}><code>index.json</code></a>
+  </Title>
+  <TablesPanel lang={lang} market={market} />
+  <Overview lang={lang} />
+</Page>

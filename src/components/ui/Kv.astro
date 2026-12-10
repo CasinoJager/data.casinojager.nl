@@ -1,0 +1,10 @@
+---
+/** A list of fields: label on the left, value on the right. Rows are `Row` components. */
+interface Props {
+  narrow?: boolean;
+}
+
+const { narrow = false } = Astro.props;
+---
+
+<dl class:list={['kv', { 'kv--narrow': narrow }]}><slot /></dl>

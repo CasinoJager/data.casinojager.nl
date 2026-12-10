@@ -1,0 +1,127 @@
+---
+import DataTable from '@/components/data/DataTable.astro';
+import Kv from '@/components/ui/Kv.astro';
+import Num from '@/components/ui/Num.astro';
+import Panel from '@/components/ui/Panel.astro';
+import Row from '@/components/ui/Row.astro';
+import { bareUrl } from '@/core/format';
+import type { Locale } from '@/i18n';
+import { agreement, operator, site, siteName, termAgreement } from '../../data';
+import { messages } from '../../i18n';
+import { to } from '../../links';
+import Holder from '../../parts/Holder.astro';
+import Register from '../../parts/Register.astro';
+import Term from '../../parts/Term.astro';
+import type { Licence } from '../../schema';
+
+interface Props {
+  lang: Locale;
+  record: Licence;
+}
+
+const { lang, record } = Astro.props;
+const t = messages(lang);
+const l = t.tables.licences;
+const c = l.record;
+const s = t.tables.sites.columns;
+const holder = operator(record.operator);
+const sites = record.sites.map(site);
+const others = holder.websites.filter((website) => !website.site);
+const redirected = holder.websites.filter((website) => website.site && website.destination);
+const dates = agreement(record);
+const state = termAgreement(record);
+---
+
+<Panel title={c.panel} meta={t.source.register}>
+  <Kv>
+    <Row label={c.number}><code>{record.id}</code></Row>
+    <Row label={l.columns.holder}><Holder lang={lang} operator={holder} /></Row>
+    <Row label={l.columns.scope}>{record.scope.map((scope) => t.scope[scope]).join(', ')}</Row>
+    <Row label={c.valid}><Term lang={lang} licence={record} /></Row>
+    <Row label={t.registerEntry}><Register url={record.register_url} /></Row>
+  </Kv>
+</Panel>
+
+<Panel title={c.term} meta={t.source.both}>
+  <DataTable lang={lang} label={c.term} cols="minmax(0, 1fr) 112px 112px" cards={false}>
+    <tr slot="head">
+      <th>{c.source}</th>
+      <th>{l.columns.from}</th>
+      <th>{l.columns.until}</th>
+    </tr>
+    <tr>
+      <td><a class="link" href={record.register_url} rel="external">{c.register}</a></td>
+      <td><code>{record.valid_from}</code></td>
+      <td><code>{record.valid_until}</code></td>
+    </tr>
+    {
+      record.decision && (
+        <tr>
+          <td><a class="link" href={record.decision.url} rel="external">{c.decision}</a></td>
+          {(['from', 'until'] as const).map((part) => (
+            <td>
+              {dates[part] === 'unstated' ? (
+                <span class="attention">{l.decision.unstated}</span>
+              ) : (
+                <code class:list={{ attention: dates[part] === 'differs' }}>{record.decision![`valid_${part}`]}</code>
+              )}
+            </td>
+          ))}
+        </tr>
+      )
+    }
+    <div class="panel__foot" slot="foot">
+      <span class:list={{ attention: state !== 'same' }}>{c.agreement[state]}</span>
+      <span>{t.legend.end}</span>
+    </div>
+  </DataTable>
+</Panel>
+
+<Panel title={c.sites} meta={c.sitesMeta(sites.length, holder.websites.length)}>
+  {
+    sites.length > 0 ? (
+      <DataTable lang={lang} label={c.sites} cols="150px minmax(0, 1fr) 66px">
+        <tr slot="head">
+          <th>{s.site}</th>
+          <th>{s.name}</th>
+          <th class="num">{s.deposits}</th>
+        </tr>
+        {sites.map((entry) => (
+          <tr>
+            <td class="c-title"><a class="id" href={to(lang, 'sites', entry.id)}>{entry.id}</a></td>
+            <td class="c-sub">{siteName(entry)}</td>
+            <td class="num" data-label={t.tables.sites.units.deposits}><Num lang={lang} value={entry.deposit_methods?.length} /></td>
+          </tr>
+        ))}
+      </DataTable>
+    ) : (
+      <p class="panel__text">{c.noSites}</p>
+    )
+  }
+  {
+    redirected.map((website) => (
+      <div class="panel__foot">
+        <span>{c.destination(website.domain)} <code>{bareUrl(website.destination!)}</code></span>
+      </div>
+    ))
+  }
+</Panel>
+
+{
+  others.length > 0 && (
+    <Panel title={c.other} meta={c.otherMeta}>
+      <DataTable lang={lang} label={c.other} cols="230px minmax(0, 1fr)" cards={false}>
+        <tr slot="head">
+          <th>{c.website}</th>
+          <th>{c.note}</th>
+        </tr>
+        {others.map((website) => (
+          <tr>
+            <td><code>{website.domain}</code></td>
+            <td class="meta">{c.otherNote}</td>
+          </tr>
+        ))}
+      </DataTable>
+    </Panel>
+  )
+}

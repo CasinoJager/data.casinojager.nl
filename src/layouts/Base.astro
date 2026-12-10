@@ -1,0 +1,78 @@
+---
+/**
+ * The document: head, body and scripts. Every page goes through here, so the metadata
+ * that search engines and other programs read is written in one place.
+ */
+import '@/styles/global.css';
+import social from '@/assets/social.png';
+import inter from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import { formatJson } from '@/core/json';
+import { files, isNotFound, translate } from '@/core/paths';
+import { assertSelfContained } from '@/core/structured';
+import { defaultLocale, locales, useMessages, type Locale } from '@/i18n';
+import { site } from '@/site';
+import Scripts, { type ScriptName } from './Scripts.astro';
+
+export interface Props {
+  lang: Locale;
+  title: string;
+  description: string;
+  /** JSON file with the same content as the page. */
+  json?: string;
+  /** schema.org nodes that describe the page. */
+  structured?: Record<string, unknown>[];
+  scripts?: ScriptName[];
+  /** Keep the page out of search results. */
+  noindex?: boolean;
+}
+
+const { lang, title, description, json, structured = [], scripts, noindex = false } = Astro.props;
+assertSelfContained(structured, Astro.url.pathname);
+const path = Astro.url.pathname;
+const url = (target: string) => site.origin + target;
+const fullTitle = title === site.name ? title : `${title} · ${site.name}`;
+const linked = !noindex && !isNotFound(path);
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    {linked && <link rel="canonical" href={url(path)} />}
+    {linked && locales.map((code) => <link rel="alternate" hreflang={code} href={url(translate(path, code))} />)}
+    {linked && <link rel="alternate" hreflang="x-default" href={url(translate(path, defaultLocale))} />}
+    {json && <link rel="alternate" type="application/json" href={json} title="JSON" />}
+    <link rel="alternate" type="application/rss+xml" href={files.feed(lang)} title={useMessages(lang).feed.title} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <meta name="theme-color" content="#f3f3f4" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {linked && <meta property="og:url" content={url(path)} />}
+    <meta property="og:locale" content={lang === 'nl' ? 'nl_NL' : 'en_GB'} />
+    <meta property="og:image" content={url(social.src)} />
+    <meta property="og:image:width" content={String(social.width)} />
+    <meta property="og:image:height" content={String(social.height)} />
+    <meta property="og:image:alt" content={`${site.name}. ${useMessages(lang).site.tagline}`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href={inter} as="font" type="font/woff2" crossorigin />
+    {
+      structured.length > 0 && (
+        <script
+          type="application/ld+json"
+          set:html={formatJson({ '@context': 'https://schema.org', '@graph': structured }).replace(/</g, '\\u003c')}
+        />
+      )
+    }
+  </head>
+  <body>
+    <slot />
+    <Scripts use={scripts} />
+  </body>
+</html>

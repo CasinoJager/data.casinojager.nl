@@ -1,0 +1,17 @@
+---
+/** The logo with the "data" badge, linking to the home page of the language. */
+import logo from '@/assets/logo.svg';
+import { pages } from '@/core/paths';
+import { useMessages, type Locale } from '@/i18n';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+---
+
+<a class="logo" href={pages.home(lang)} aria-label={useMessages(lang).site.home}>
+  <img src={logo.src} width="106" height="20" alt="CasinoJager" />
+  <span class="badge">data</span>
+</a>

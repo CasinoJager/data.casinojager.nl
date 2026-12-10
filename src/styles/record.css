@@ -1,0 +1,139 @@
+/* Record page: fields on the left, the JSON of the same record on the right. */
+.record {
+  display: grid;
+  gap: var(--gap);
+  align-items: start;
+}
+
+.record .panel__head {
+  height: 36px;
+}
+
+.record__aside {
+  min-width: 0;
+}
+
+.switch {
+  padding: 3px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-radius: 10px;
+  background: var(--control);
+}
+
+.switch label {
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  color: var(--text-2);
+  font-size: 13.5px;
+  cursor: pointer;
+}
+
+.switch label:has(:checked) {
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 500;
+}
+
+.switch label:has(:focus-visible) {
+  outline: 2px solid var(--here);
+}
+
+/* One column: the switch chooses between the fields and the JSON. */
+@container main (width < 720px) {
+  .record:has(#view-json:checked) > .stack,
+  .record:has(#view-fields:checked) > .record__aside {
+    display: none;
+  }
+}
+
+/* Two columns: both are shown, so the switch is not needed. */
+@container main (width >= 720px) {
+  .record {
+    grid-template-columns: minmax(0, 1fr) 360px;
+  }
+
+  .record > .switch {
+    display: none;
+  }
+
+  .record__aside {
+    position: sticky;
+    top: 12px;
+  }
+}
+
+.aside__bar {
+  height: 36px;
+  padding: 0 6px 0 8px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.aside__bar label {
+  height: 26px;
+  padding: 0 9px;
+  display: flex;
+  align-items: center;
+  border-radius: 6px;
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.aside__bar label:has(:checked) {
+  background: var(--chip);
+  color: var(--text);
+}
+
+.aside__bar label:has(:focus-visible) {
+  outline: 2px solid var(--here);
+}
+
+.aside__tools {
+  margin-left: auto;
+  display: flex;
+  gap: 2px;
+}
+
+.aside__body {
+  padding: 0 6px 6px;
+}
+
+.aside__body .code {
+  margin: 0;
+}
+
+/* Beside the fields the JSON scrolls inside its own box instead of stretching the page. */
+@container main (width >= 720px) {
+  .aside__json {
+    max-height: calc(100dvh - 140px);
+    overflow-y: auto;
+    border-radius: 8px;
+  }
+}
+
+.aside:has(#show-json:checked) .aside__curl,
+.aside:has(#show-curl:checked) .aside__json {
+  display: none;
+}
+
+.aside__foot {
+  padding: 4px var(--pad) 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.aside__foot code {
+  font-size: 11.5px;
+  color: var(--text-2);
+  overflow-wrap: anywhere;
+}

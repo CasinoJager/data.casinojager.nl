@@ -1,0 +1,17 @@
+---
+/**
+ * One icon from the sprite. The sprite is a separate cached file, so an icon costs a
+ * single `<use>` in the page. Stroke and colour come from CSS (`.icon`).
+ */
+import sprite from '@/assets/icons.svg?url';
+import type { IconName } from './icons';
+
+interface Props {
+  name: IconName;
+  size?: number;
+}
+
+const { name, size = 15 } = Astro.props;
+---
+
+<svg class="icon" width={size} height={size} aria-hidden="true"><use href={`${sprite}#${name}`}></use></svg>

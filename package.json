@@ -1,0 +1,30 @@
+{
+  "name": "data-casinojager-nl",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "CasinoJager Data: dated records of Dutch gambling licences, their holders and registered websites, as pages and JSON.",
+  "homepage": "https://data.casinojager.nl",
+  "repository": "github:CasinoJager/data.casinojager.nl",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro check && astro build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "@astrojs/rss": "4.0.20",
+    "@astrojs/sitemap": "3.7.7",
+    "astro": "7.5.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@fontsource-variable/inter": "5.3.1",
+    "@fontsource-variable/jetbrains-mono": "5.3.1",
+    "typescript": "6.0.3"
+  }
+}

@@ -1,0 +1,22 @@
+---
+/** The term of a licence: its dates, how much of it has passed, and the days left. */
+import { number } from '@/core/format';
+import { useMessages, type Locale } from '@/i18n';
+import { daysLeft, release, termPassed } from '../data';
+import type { Licence } from '../schema';
+
+interface Props {
+  lang: Locale;
+  licence: Licence;
+}
+
+const { lang, licence } = Astro.props;
+const m = useMessages(lang);
+const left = daysLeft(licence);
+---
+
+<code>{licence.valid_from} → {licence.valid_until}</code>
+<span class="term">
+  <span class="bar" style={`--share: ${termPassed(licence)}`} aria-hidden="true"><span></span></span>
+  {left >= 0 ? m.common.daysLeft(number(left, lang), release) : m.common.ended(release)}
+</span>

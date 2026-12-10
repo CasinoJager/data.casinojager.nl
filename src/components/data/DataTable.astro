@@ -1,0 +1,90 @@
+---
+/**
+ * A table of records. Every row is in the page; the script in `src/scripts/table.ts`
+ * adds filtering, sorting and paging on top, and the table reads fine without it.
+ *
+ *   <tr slot="head">   column headers; `data-sort="text|number"` makes one sortable
+ *   <tr>               rows; `data-search` is the text the filter looks in,
+ *                      `data-flags` the toggles a row belongs to
+ *   slot="foot"        notes under the table
+ *
+ * `cols` is the CSS grid template shared by the header and every row. A table with many
+ * columns can also give `colsMedium`: the template for a content column of medium width,
+ * where the cells marked `c-wide` (header and rows) are left out.
+ */
+import Icon from '@/components/ui/Icon.astro';
+import { useMessages, type Locale } from '@/i18n';
+
+interface Props {
+  lang: Locale;
+  label: string;
+  cols: string;
+  colsMedium?: string;
+  /** Placeholder of the filter field. Without it the table has no filter bar. */
+  filter?: string;
+  toggles?: { flag: string; label: string }[];
+  /** Text of the row count when nothing is filtered, for example "30 licences". */
+  total?: string;
+  pageSize?: number;
+  /** Rows become stacked blocks on a narrow screen. */
+  cards?: boolean;
+  tall?: boolean;
+  flush?: boolean;
+}
+
+const { lang, label, cols, colsMedium, filter, toggles = [], total, pageSize, cards = true, tall = false, flush = false } = Astro.props;
+const m = useMessages(lang);
+---
+
+<div data-table data-page-size={pageSize}>
+  {
+    filter && (
+      <div class="tools">
+        <label class="field">
+          <Icon name="filter" size={14} />
+          <input type="search" placeholder={filter} aria-label={m.filter.label} data-filter />
+        </label>
+        {toggles.map((toggle) => (
+          <button type="button" class="toggle" aria-pressed="false" data-flag={toggle.flag}>
+            {toggle.label}
+          </button>
+        ))}
+        <span class="tools__count" aria-live="polite" data-count data-some={m.common.count('{shown}', '{total}')}>
+          {total}
+        </span>
+      </div>
+    )
+  }
+  <table
+    class:list={['table', { 'table--cards': cards, 'table--medium': colsMedium, 'table--tall': tall, 'table--flush': flush }]}
+    style={colsMedium ? `--cols: ${cols}; --cols-medium: ${colsMedium}` : `--cols: ${cols}`}
+    aria-label={label}
+  >
+    <thead><slot name="head" /></thead>
+    <tbody><slot /></tbody>
+  </table>
+  {
+    filter && (
+      <div class="empty" hidden data-empty>
+        <span>{m.filter.empty}</span>
+        <button type="button" class="button button--quiet" data-clear>
+          {m.filter.clear}
+        </button>
+      </div>
+    )
+  }
+  {
+    pageSize && (
+      <nav
+        class="pager"
+        hidden
+        aria-label={m.filter.pages}
+        data-pager
+        data-range={m.common.count('{shown}', '{total}')}
+        data-previous={m.filter.previous}
+        data-next={m.filter.next}
+      />
+    )
+  }
+  <slot name="foot" />
+</div>

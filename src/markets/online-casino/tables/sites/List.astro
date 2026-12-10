@@ -1,0 +1,60 @@
+---
+import DataTable from '@/components/data/DataTable.astro';
+import Num from '@/components/ui/Num.astro';
+import { files } from '@/core/paths';
+import type { Locale } from '@/i18n';
+import { MARKET, endsSoon, licence, operator, siteName, sites } from '../../data';
+import { messages } from '../../i18n';
+import { to } from '../../links';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = messages(lang);
+const c = t.tables.sites;
+const rows = sites.records.toSorted((a, b) => a.id.localeCompare(b.id));
+---
+
+<section class="panel">
+  <DataTable
+    lang={lang}
+    label={c.name}
+    cols="146px 124px minmax(0, 1fr) 50px 82px 58px"
+    filter={c.filter}
+    total={c.count(rows.length)}
+    toggles={[{ flag: 'payments', label: c.payments }]}
+  >
+    <tr slot="head">
+      <th data-sort="text" aria-sort="ascending">{c.columns.site}</th>
+      <th data-sort="text">{c.columns.name}</th>
+      <th data-sort="text">{c.columns.operator}</th>
+      <th data-sort="number">{c.columns.licence}</th>
+      <th data-sort="text">{c.columns.ends}</th>
+      <th class="num" data-sort="number">{c.columns.deposits}</th>
+    </tr>
+    {
+      rows.map((row) => {
+        const holder = operator(row.operator);
+        const permit = licence(row.licence);
+        const paid = row.deposit_methods || row.withdrawal_methods || row.payout_destination;
+        return (
+          <tr data-search={`${row.id} ${siteName(row)} ${holder.legal_name}`.toLowerCase()} data-flags={paid ? 'payments' : ''}>
+            <td class="c-title"><a class="id" href={to(lang, 'sites', row.id)}>{row.id}</a></td>
+            <td class="c-sub">{siteName(row)}</td>
+            <td class="c-sub text-2">{holder.legal_name}</td>
+            <td class="c-hide"><code>{permit.id}</code></td>
+            <td class="c-aside"><code class:list={{ attention: endsSoon(permit) }}>{permit.valid_until}</code></td>
+            <td class="num" data-label={c.units.deposits}><Num lang={lang} value={row.deposit_methods?.length} /></td>
+          </tr>
+        );
+      })
+    }
+    <div class="panel__foot" slot="foot">
+      <span><b class="attention">{t.legend.red}</b> {t.legend.licenceSoon}</span>
+      <span>{t.legend.dash}</span>
+      <span class="end"><code>{files.table(MARKET, 'sites')}</code></span>
+    </div>
+  </DataTable>
+</section>

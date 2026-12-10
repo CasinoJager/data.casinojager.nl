@@ -1,0 +1,78 @@
+---
+/** Panels of the market overview: what the tables cover, and which licences end first. */
+import DataTable from '@/components/data/DataTable.astro';
+import Bars from '@/components/ui/Bars.astro';
+import Icon from '@/components/ui/Icon.astro';
+import Panel from '@/components/ui/Panel.astro';
+import { country, number } from '@/core/format';
+import { useMessages, type Locale } from '@/i18n';
+import { countries, coverage, daysLeft, endsSoon, licences, operator, operators, release, sites } from './data';
+import { messages } from './i18n';
+import { to } from './links';
+import SiteList from './parts/SiteList.astro';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const m = useMessages(lang);
+const t = messages(lang);
+const o = t.overview;
+const c = t.tables.licences.columns;
+
+const fields = (Object.keys(coverage) as (keyof typeof coverage)[]).map((field) => ({
+  label: o.fields[field],
+  value: coverage[field],
+}));
+const next = licences.records.toSorted((a, b) => a.valid_until.localeCompare(b.valid_until) || a.id.localeCompare(b.id)).slice(0, 6);
+---
+
+<div class="grid-2">
+  <Panel title={o.coverage} meta={o.coverageMeta(sites.count)}>
+    <Bars label={o.coverage} rows={fields} total={sites.count} />
+  </Panel>
+  <Panel title={o.countries} meta={o.countriesMeta(operators.count)}>
+    <Bars
+      label={o.countries}
+      rows={countries.map((entry) => ({ label: country(entry.code, lang), value: entry.count }))}
+      total={operators.count}
+      narrow
+    />
+  </Panel>
+</div>
+
+<Panel title={o.ending}>
+  <a class="action" slot="meta" href={to(lang, 'licences')}>
+    {o.all(licences.count)}
+    <Icon name="chevron" size={12} />
+  </a>
+  <DataTable lang={lang} label={o.ending} cols="92px 52px 60px minmax(0, 1fr) 170px 120px">
+    <tr slot="head">
+      <th>{c.until}</th>
+      <th class="num">{c.days}</th>
+      <th>{c.licence}</th>
+      <th>{c.holder}</th>
+      <th>{c.scope}</th>
+      <th>{c.sites}</th>
+    </tr>
+    {
+      next.map((row) => (
+        <tr>
+          <td class="c-aside"><code class:list={{ attention: endsSoon(row) }}>{row.valid_until}</code></td>
+          <td class:list={['num', { attention: endsSoon(row) }]} data-label={t.tables.licences.daysUnit}>
+            {number(daysLeft(row), lang)}
+          </td>
+          <td class="c-title"><a class="id" href={to(lang, 'licences', row.id)}>{row.id}</a></td>
+          <td class="c-sub">{operator(row.operator).legal_name}</td>
+          <td class="text-2">{row.scope.map((scope) => t.scopeShort[scope]).join(', ')}</td>
+          <td><SiteList ids={row.sites} /></td>
+        </tr>
+      ))
+    }
+    <div class="panel__foot" slot="foot">
+      <span><b class="attention">{t.legend.red}</b> {t.legend.soon}</span>
+      <span>{m.common.daysFrom(release)}</span>
+    </div>
+  </DataTable>
+</Panel>

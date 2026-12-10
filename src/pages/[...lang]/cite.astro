@@ -1,0 +1,61 @@
+---
+/** Licence of the data and how to cite it. */
+import Code from '@/components/ui/Code.astro';
+import Kv from '@/components/ui/Kv.astro';
+import Panel from '@/components/ui/Panel.astro';
+import Row from '@/components/ui/Row.astro';
+import Title from '@/components/ui/Title.astro';
+import { citation } from '@/core/cite';
+import { pages } from '@/core/paths';
+import { breadcrumbs, publisher, webPage } from '@/core/structured';
+import { localeOf, localePaths, useMessages } from '@/i18n';
+import Page from '@/layouts/Page.astro';
+import { markets } from '@/markets';
+import { site } from '@/site';
+
+export const getStaticPaths = localePaths;
+
+const lang = localeOf(Astro.params.lang);
+const m = useMessages(lang);
+const c = m.citePage;
+const path = pages.project(lang, 'cite');
+
+/** The examples cite a real page: the first table of the first market. */
+const market = markets[0]!;
+const table = market.tables[0]!;
+const formats = citation({
+  title: `${market.describe(lang).name}: ${table.describe(lang).name}`,
+  path: pages.table(lang, market.id, table.id),
+  release: market.release,
+  source: m.cite.source,
+});
+---
+
+<Page
+  lang={lang}
+  title={c.title}
+  description={c.lead}
+  active="cite"
+  structured={[...publisher(lang), webPage(lang, path, c.title, c.lead), breadcrumbs([{ text: c.title, href: path }])]}
+>
+  <Title title={c.title} lead={c.lead} />
+  <div class="grid-2">
+    <div class="stack">
+      <Panel title={c.licence}>
+        <a class="meta link" slot="meta" href={site.dataLicence.url} rel="license external">{site.dataLicence.name}</a>
+        <Kv>{c.rows.map(([label, text]) => <Row label={label!}>{text}</Row>)}</Kv>
+      </Panel>
+      <Panel title={c.short} meta={c.shortMeta}>
+        <Code text={formats.short} copyLabel={m.common.copy} />
+      </Panel>
+    </div>
+    <div class="stack">
+      <Panel title={c.page} meta={c.pageMeta}>
+        <Code text={formats.text} copyLabel={m.common.copy} />
+      </Panel>
+      <Panel title={c.bibtex}>
+        <Code text={formats.bibtex} copyLabel={m.common.copy} />
+      </Panel>
+    </div>
+  </div>
+</Page>

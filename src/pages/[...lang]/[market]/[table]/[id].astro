@@ -1,0 +1,75 @@
+---
+/** A record: the fields the market shows for it, beside the JSON published for it. */
+import Cite from '@/components/data/Cite.astro';
+import JsonAside from '@/components/data/JsonAside.astro';
+import Title from '@/components/ui/Title.astro';
+import { recordFile } from '@/core/api';
+import { formatJson } from '@/core/json';
+import { plain } from '@/core/market';
+import { files, pages } from '@/core/paths';
+import { breadcrumbs, publisher, recordPage } from '@/core/structured';
+import { localeOf, localeParam, locales, useMessages } from '@/i18n';
+import Page from '@/layouts/Page.astro';
+import { findMarket, findTable, markets } from '@/markets';
+
+export const getStaticPaths = () =>
+  locales.flatMap((lang) =>
+    markets.flatMap((market) =>
+      market.tables.flatMap((table) =>
+        table.file.records.map((record) => ({
+          params: { lang: localeParam(lang), market: market.id, table: table.id, id: record.id },
+          props: { record },
+        })),
+      ),
+    ),
+  );
+
+const lang = localeOf(Astro.params.lang);
+const market = findMarket(Astro.params.market);
+const table = findTable(market, Astro.params.table);
+const { record } = Astro.props;
+const m = useMessages(lang);
+
+const marketName = market.describe(lang).name;
+const tableName = table.describe(lang).name;
+const head = table.describeRecord(record, lang);
+const description = plain(head.lead);
+const path = files.record(market.id, table.id, record.id);
+const crumbs = [
+  { text: marketName, href: pages.market(lang, market.id) },
+  { text: tableName, href: pages.table(lang, market.id, table.id) },
+];
+const { Record } = table;
+---
+
+<Page
+  lang={lang}
+  title={`${head.title} · ${tableName} · ${marketName}`}
+  description={description}
+  active={`${market.id}/${table.id}`}
+  json={path}
+  structured={[
+    ...publisher(lang),
+    recordPage(lang, market, table, record, head.title, description),
+    breadcrumbs([...crumbs, { text: head.title, href: pages.record(lang, market.id, table.id, record.id) }]),
+  ]}
+>
+  <Title title={head.title} tag={head.tag} lead={head.lead} crumbs={crumbs} crumbsLabel={m.nav.breadcrumb}>
+    <Cite slot="actions" lang={lang} title={`${marketName}: ${head.title}`} release={market.release} />
+  </Title>
+
+  <div class="record">
+    <div class="switch" role="radiogroup" aria-label={m.record.view}>
+      <label><input class="sr-only" type="radio" name="view" id="view-fields" checked />{m.record.fields}</label>
+      <label><input class="sr-only" type="radio" name="view" id="view-json" /><code>JSON</code></label>
+    </div>
+    <div class="stack"><Record lang={lang} record={record} /></div>
+    <JsonAside
+      lang={lang}
+      text={formatJson(recordFile(market, table, record))}
+      path={path}
+      schema={files.schema(market.id, table.id)}
+      release={table.file.release}
+    />
+  </div>
+</Page>

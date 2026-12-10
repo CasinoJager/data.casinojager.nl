@@ -1,0 +1,500 @@
+{
+  "schema_version": 1,
+  "market": "online-casino",
+  "table": "operators",
+  "release": "2026-12-10",
+  "count": 30,
+  "records": [
+    {
+      "id": "21-heads-up-limited",
+      "legal_name": "21 Heads Up Limited",
+      "country": "MT",
+      "company_register_number": "C74428",
+      "licence": "2080",
+      "brands": ["BetMGM"],
+      "websites": [
+        { "domain": "betmgm.nl", "site": "betmgm.nl", "destination": null }
+      ],
+      "apps": [
+        { "name": "BetMGM NL Sport & Casino", "store": "google-play", "store_id": "nl.betmgm" },
+        { "name": "BetMGM NL Sport & Casino", "store": "apple-app-store", "store_id": "6477607142" }
+      ],
+      "register_url": "https://kansspelautoriteit.nl/kansspelwijzer/21-heads-up-limited"
+    },
+    {
+      "id": "711-b-v",
+      "legal_name": "711 B.V.",
+      "country": "BE",
+      "company_register_number": "762,709,614",
+      "licence": "1976",
+      "brands": ["711"],
+      "websites": [
+        { "domain": "711.nl", "site": "711.nl", "destination": null }
+      ],
+      "apps": [],
+      "register_url": "https://kansspelautoriteit.nl/kansspelwijzer/711-b-v"
+    },
+    {
+      "id": "betent-b-v",
+      "legal_name": "Betent B.V.",
+      "country": "NL",
+      "company_register_number": "82283141",
+      "licence": "3629",
+      "brands": ["BetCity"],
+      "websites": [
+        { "domain": "betcity.nl", "site": "betcity.nl", "destination": null }
+      ],
+      "apps": [
+        { "name": "BetCity", "store": "apple-app-store", "store_id": "6447310552" },
+        { "name": "BetCity", "store": "google-play", "store_id": "nl.betcity.betent" }
+      ],
+      "register_url": "https://kansspelautoriteit.nl/kansspelwijzer/betent-b-v"
+    },
+    {
+      "id": "bingoal-nederland-b-v",
+      "legal_name": "Bingoal Nederland B.V.",
+      "country": "BE",
+      "company_register_number": "444,356,703",
+      "licence": "3646",
+      "brands": ["Bingoal"],
+      "websites": [
+        { "domain": "bingoal.nl", "site": "bingoal.nl", "destination": null }
+      ],
+      "apps": [],
+      "register_url": "https://kansspelautoriteit.nl/kansspelwijzer/bingoal-nederland-b-v"
+    },
+    {
+      "id": "casino-de-spa",
+      "legal_name": "Casino de Spa",
+      "country": "BE",
+      "company_register_number": "440077617",
+      "licence": "1832",
+      "brands": ["Casino777"],
+      "websites": [
+        { "domain": "casino777.nl", "site": "casino777.nl", "destination": null }
+      ],
+      "apps": [],
+      "register_url": "https://kansspelautoriteit.nl/kansspelwijzer/casino-de-spa"
+    },
+    {
+      "id": "cortex-holding-s-a",
+      "legal_name": "Cortex Holding S.A.",
+      "country": "BE",
+      "company_register_number": "555947679",
+      "licence": "1830",
+      "brands": ["Circus.nl"],
+      "websites": [
+        { "domain": "circus.nl", "site": "circus.nl", "destination": null }
+      ],
+      "apps": [],
+      "register_url": "https://kansspelautoriteit.nl/kansspelwijzer/cortex-holding-s-a"
+    },
+    {
+      "id": "fpo-nederland-b-v",
+      "legal_name": "FPO Nederland B.V.",
+      "country": "NL",
+      "company_register_number": "8187774",
+      "licence": "3657",
+      "brands": ["Fair Play Online Casino"],
+      "websites": [
+        { "domain": "fairplaycasino.nl", "site": "fairplaycasino.nl", "destination": null }
+      ],
+      "apps": [],
+      "register_url": "https://kansspelautoriteit.nl/kansspelwijzer/fpo-nederland-b-v"
+    },
+    {
+      "id": "godwits-limited",
+      "legal_name": "Godwits Limited",
+      "country": "MT",
+      "company_register_number": "C107900",
+      "licence": "3485",
+      "brands": [],
+      "websites": [
+        { "domain": "888.nl", "site": "888.nl", "destination": null }
+      ],
+      "apps": [
+        {
+          "name": "888 Online Casino & Sport Bet",
+          "store": "google-play",
+          "store_id": "com.cogaming.eights"
+        },
+        { "name": "888 Online Casino & Sport Bet", "store": "apple-app-store", "store_id": "673361789" }
+      ],
+      "register_url": "https://kansspelautoriteit.nl/kansspelwijzer/godwits-limited"
+    },
+    {
+      "id": "green-island-n-v",
+      "legal_name": "Green Island N.V.",
+      "country": "BE",
+      "company_register_number": "422,851,308",
+      "licence": "2389",
+      "brands": ["Starcasino"],
+      "websites": [
+        { "domain": "starcasino.nl", "site": "starcasino.nl", "destination": null }
+      ],
+      "apps": [
+        { "name": "Starcasino.nl", "store": "apple-app-store", "store_id": "6746933094" },
+        { "name": "Starcasino.nl", "store": "google-play", "store_id": "nl.starcasino.mobileappclient" }
+      ],
+      "register_url": "https://kansspelautoriteit.nl/kansspelwijzer/green-island-n-v"
+    },
+    {
+      "id": "h-online-b-v",
+      "legal_name": "H-Online B.V.",
+      "country": "NL",
+      "company_register_number": "51600986",
+      "licence": "1831",
+      "brands": ["Hommerson.nl"],
+      "websites": [
+        { "domain": "hommerson.nl", "site": "hommerson.nl", "destination": null }
+      ],
+      "apps": [],
+      "register_url": "https://kansspelautoriteit.nl/kansspelwijzer/h-online-b-v"
+    },
+    {
+      "id": "hillside-new-media-malta-plc",
+      "legal_name": "Hillside (New Media Malta) PLC",
+      "country": "MT",
+      "company_register_number": "C66039",
+      "licence": "3598",
+      "brands": ["Bet365"],
+      "websites": [
+        { "domain": "bet365.nl", "site": "bet365.nl", "destination": null }
+      ],
+      "apps": [
+        {
+          "name": "bet365 Poker - Texas Holdem",
+          "store": "google-play",
+          "store_id": "com.playtech.poker.sn.bet365nl"
+        },
+        { "name": "bet365 Poker - Texas Holdem", "store": "apple-app-store", "store_id": "1596893338" },
+        {
+          "name": "bet365 Spellen - Speel Casino",
+          "store": "google-play",
+          "store_id": "com.bet365.bet365GamesApp.netherlands"
+        },
+        { "name": "bet365 Spellen - Speel Casino", "store": "apple-app-store", "store_id": "1618790531" },
+        {
+          "name": "bet365 – Sports Betting",
+          "store": "google-play",
+          "store_id": "com.bet365SportsNL.Bet365_Application"
+        },
+        { "name": "bet365 – Wedden op sport", "store": "apple-app-store", "store_id": "1586115482" },
+        {
+          "name": "bet365 Bingo - Speel Bingo",
+          "store": "google-play",
+          "store_id": "com.bet365.bet365BingoApp.netherlands"
+        },
+        { "name": "bet365 Bingo - Speel Bingo", "store": "apple-app-store", "store_id": "6446167771" }
+      ],
+      "register_url": "https://kansspelautoriteit.nl/kansspelwijzer/hillside-new-media-malta-plc"
+    },
+    {
+      "id": "holland-casino-n-v-250",
+      "legal_name": "Holland Casino N.V.",
+      "country": "NL",
+      "company_register_number": "68662289",
+      "licence": "3627",
+      "brands": ["Holland Casino Online"],
+      "websites": [
+        { "domain": "hollandcasino.nl", "site": "hollandcasino.nl", "destination": null }
+      ],
+      "apps": [
+        { "name": "Holland Casino Online", "store": "apple-app-store", "store_id": "6557061753" },
+        { "name": "Holland Casino Online", "store": "google-play", "store_id": "nl.hollandcasino.casino" },
+        { "name": "Holland Casino Poker", "store": "google-play", "store_id": "nl.hollandcasino.poker" },
+        {
+          "name": "Holland Casino Poker Online (iOS)",
+          "store": "apple-app-store",
+          "store_id": "6499128729"
+        },
+        {
+          "name": "Holland Casino Poker Online (macOS)",
+          "store": "apple-app-store",
+          "store_id": "6499128729"
+        }
+      ],
+      "register_url": "https://kansspelautoriteit.nl/kansspelwijzer/holland-casino-n-v-250"
+    },
+    {
+      "id": "holland-gaming-technology-ltd",
+      "legal_name": "Holland Gaming Technology Ltd.",
+      "country": "MT",
+      "company_register_number": "C100130",
+      "licence": "1631",
+      "brands": ["Oranje Palace"],
+      "websites": [
+        { "domain": "www.oranjepalace.nl", "site": "www.oranjepalace.nl", "destination": null }
+      ],
+      "apps": [],
+      "register_url": "https://kansspelautoriteit.nl/kansspelwijzer/holland-gaming-technology-ltd"
+    },
+    {
+      "id": "icasino-b-v",
+      "legal_name": "iCasino B.V.",
+      "country": "NL",
+      "company_register_number": "86995294",
+      "licence": "2250",
+      "brands": [],
+      "websites": [
+        { "domain": "hardrockcasino.nl", "site": "hardrockcasino.nl", "destination": null }
+      ],
+      "apps": [],
+      "register_url": "https://kansspelautoriteit.nl/kansspelwijzer/icasino-b-v"
+    },
+    {
+      "id": "joi-gaming-limited",
+      "legal_name": "JOI Gaming Limited",
+      "country": "MT",
+      "company_register_number": "C66036",
+      "licence": "3681",
+      "brands": ["Jacks.nl"],
+      "websites": [
+        { "domain": "jacks.nl", "site": "jacks.nl", "destination": null }
+      ],
+      "apps": [
+        { "name": "JACKS.NL", "store": "google-play", "store_id": "eu.joi.jacks.nl" },
+        { "name": "JACKS.NL", "store": "apple-app-store", "store_id": "6756659155" }
+      ],
+      "register_url": "https://kansspelautoriteit.nl/kansspelwijzer/joi-gaming-limited"
+    },
+    {
+      "id": "joi-i-limited",
+      "legal_name": "JOI I Limited",
+      "country": "MT",
+      "company_register_number": "C98601",
+      "licence": "2008",
+      "brands": [],
+      "websites": [],
+      "apps": [],
+      "register_url": "https://kansspelautoriteit.nl/kansspelwijzer/joi-i-limited"
+    },
+    {
+      "id": "joi-ii-limited",
+      "legal_name": "JOI II Limited",
+      "country": "MT",
+      "company_register_number": "C98603",
+      "licence": "2009",
+      "brands": [],
+      "websites": [],
+      "apps": [],
+      "register_url": "https://kansspelautoriteit.nl/kansspelwijzer/joi-ii-limited"
+    },
+    {
+      "id": "leovegas-gaming-p-l-c",
+      "legal_name": "LeoVegas Gaming p.l.c.",
+      "country": "MT",
+      "company_register_number": "C59314",
+      "licence": "1970",
+      "brands": ["LeoVegas"],
+      "websites": [
+        { "domain": "leovegas.nl", "site": "leovegas.nl", "destination": null }
+      ],
+      "apps": [
+        {
+          "name": "LeoVegas Online Casino Spellen",
+          "store": "google-play",
+          "store_id": "com.leovegas.leocasino"
+        },
+        { "name": "LeoVegas Online Casino Spellen", "store": "apple-app-store", "store_id": "6448777352" }
+      ],
+      "register_url": "https://kansspelautoriteit.nl/kansspelwijzer/leovegas-gaming-p-l-c"
+    },
+    {
+      "id": "new-future-games-b-v",
+      "legal_name": "New Future Games B.V.",
+      "country": "NL",
+      "company_register_number": "81221061",
+      "licence": "2157",
+      "brands": [],
+      "websites": [],
+      "apps": [],
+      "register_url": "https://kansspelautoriteit.nl/kansspelwijzer/new-future-games-b-v"
+    },
+    {
+      "id": "noord-zuid-alliantie-b-v",
+      "legal_name": "Noord Zuid Alliantie B.V.",
+      "country": "NL",
+      "company_register_number": "82364109",
+      "licence": "2287",
+      "brands": ["Lucky7casino.nl"],
+      "websites": [
+        { "domain": "lucky7casino.nl", "site": "lucky7casino.nl", "destination": null }
+      ],
+      "apps": [],
+      "register_url": "https://kansspelautoriteit.nl/kansspelwijzer/noord-zuid-alliantie-b-v"
+    },
+    {
+      "id": "nsus-malta-limited",
+      "legal_name": "NSUS Malta Limited",
+      "country": "MT",
+      "company_register_number": "C91118",
+      "licence": "3661",
+      "brands": ["GGpoker.nl"],
+      "websites": [
+        { "domain": "ggpoker.nl", "site": "ggpoker.nl", "destination": null }
+      ],
+      "apps": [
+        {
+          "name": "GGPoker - Real Online Poker",
+          "store": "google-play",
+          "store_id": "com.nsus.poker.prodggpcom"
+        },
+        { "name": "GGPoker - Echt Geld Pokeren", "store": "apple-app-store", "store_id": "1504833971" }
+      ],
+      "register_url": "https://kansspelautoriteit.nl/kansspelwijzer/nsus-malta-limited"
+    },
+    {
+      "id": "one-casino-limited",
+      "legal_name": "One Casino Limited",
+      "country": "MT",
+      "company_register_number": "C73399",
+      "licence": "2161",
+      "brands": ["One Casino"],
+      "websites": [
+        { "domain": "nl.onecasino.com", "site": "nl.onecasino.com", "destination": null },
+        { "domain": "onesports.nl", "site": null, "destination": null }
+      ],
+      "apps": [
+        { "name": "OneCasino: Casino & Sport", "store": "apple-app-store", "store_id": "6744403176" },
+        {
+          "name": "OneCasino: Casino & Sport",
+          "store": "google-play",
+          "store_id": "com.onecasino.onecasino"
+        }
+      ],
+      "register_url": "https://kansspelautoriteit.nl/kansspelwijzer/one-casino-limited"
+    },
+    {
+      "id": "optdeck-service-limited",
+      "legal_name": "Optdeck Service Limited",
+      "country": "MT",
+      "company_register_number": "C96335",
+      "licence": "1730",
+      "brands": ["Unibet"],
+      "websites": [
+        { "domain": "unibet.nl", "site": "unibet.nl", "destination": null }
+      ],
+      "apps": [
+        { "name": "Unibet Poker", "store": "google-play", "store_id": "pad.com.unibet.poker" },
+        { "name": "Unibet | Sport Betting App", "store": "google-play", "store_id": "com.unibet.unibetpro" },
+        { "name": "Unibet Casino – Slots & Games", "store": "google-play", "store_id": "com.unibet.casino" },
+        { "name": "Unibet Wedden | Sport Betting", "store": "apple-app-store", "store_id": "463335337" },
+        { "name": "Unibet Poker", "store": "apple-app-store", "store_id": "816346411" },
+        { "name": "Unibet Casino –Slots & Spellen", "store": "apple-app-store", "store_id": "905382680" }
+      ],
+      "register_url": "https://kansspelautoriteit.nl/kansspelwijzer/optdeck-service-limited"
+    },
+    {
+      "id": "orange-gaming-b-v",
+      "legal_name": "Orange Gaming B.V.",
+      "country": "NL",
+      "company_register_number": "92087965",
+      "licence": "2439",
+      "brands": [],
+      "websites": [
+        { "domain": "winz.nl", "site": "winz.nl", "destination": null }
+      ],
+      "apps": [],
+      "register_url": "https://kansspelautoriteit.nl/kansspelwijzer/orange-gaming-b-v"
+    },
+    {
+      "id": "play-north-limited",
+      "legal_name": "Play North Limited",
+      "country": "MT",
+      "company_register_number": "C86563",
+      "licence": "3609",
+      "brands": ["Kansino"],
+      "websites": [
+        { "domain": "kansino.nl", "site": "kansino.nl", "destination": null }
+      ],
+      "apps": [
+        { "name": "Kansino - Casino Slots & Games", "store": "google-play", "store_id": "com.kansino.app" },
+        { "name": "Kansino - Casino Slots & Games", "store": "apple-app-store", "store_id": "1671735264" }
+      ],
+      "register_url": "https://kansspelautoriteit.nl/kansspelwijzer/play-north-limited"
+    },
+    {
+      "id": "scgo-limited",
+      "legal_name": "SCGO Limited",
+      "country": "MT",
+      "company_register_number": "C45929",
+      "licence": "2187",
+      "brands": ["Vbet"],
+      "websites": [
+        { "domain": "vbet.nl", "site": "vbet.nl", "destination": null }
+      ],
+      "apps": [],
+      "register_url": "https://kansspelautoriteit.nl/kansspelwijzer/scgo-limited"
+    },
+    {
+      "id": "smart-gaming-b-v",
+      "legal_name": "Smart Gaming B.V.",
+      "country": "MT",
+      "company_register_number": "OC1581",
+      "licence": "1949",
+      "brands": ["Betnation"],
+      "websites": [
+        { "domain": "betnation.nl", "site": "betnation.nl", "destination": null }
+      ],
+      "apps": [],
+      "register_url": "https://kansspelautoriteit.nl/kansspelwijzer/smart-gaming-b-v"
+    },
+    {
+      "id": "tonybet-ou",
+      "legal_name": "TonyBet OÜ",
+      "country": "EE",
+      "company_register_number": "12103082",
+      "licence": "1729",
+      "brands": ["Tonybet"],
+      "websites": [
+        { "domain": "tonybet.nl", "site": "tonybet.nl", "destination": null }
+      ],
+      "apps": [],
+      "register_url": "https://kansspelautoriteit.nl/kansspelwijzer/tonybet-ou"
+    },
+    {
+      "id": "toto-online-b-v-onderdeel-van-nederlandse-loterij",
+      "legal_name": "TOTO Online B.V. (onderdeel van Nederlandse Loterij)",
+      "country": "NL",
+      "company_register_number": "65691253",
+      "licence": "3621",
+      "brands": ["TOTO", "TOTO Casino", "TOTO Sport", "Winnitt"],
+      "websites": [
+        { "domain": "casino.toto.nl", "site": "casino.toto.nl", "destination": null },
+        { "domain": "extra.toto.nl", "site": null, "destination": null },
+        { "domain": "sport.toto.nl", "site": null, "destination": null },
+        { "domain": "totowinkel.nederlandseloterij.nl", "site": null, "destination": null },
+        { "domain": "winn-itt.nl", "site": "winn-itt.nl", "destination": "https://casino.toto.nl/winn-itt" }
+      ],
+      "apps": [
+        { "name": "TOTO Sport - Wedden op Sport", "store": "google-play", "store_id": "com.sgd.nlo.prod" },
+        { "name": "TOTO Sport - Wedden op Sport", "store": "apple-app-store", "store_id": "527948895" },
+        { "name": "TOTO Casino Slots & Live Games", "store": "google-play", "store_id": "nl.toto.casino" },
+        { "name": "TOTO Casino Slots & Live Games", "store": "apple-app-store", "store_id": "1590328855" }
+      ],
+      "register_url": "https://kansspelautoriteit.nl/kansspelwijzer/toto-online-b-v-onderdeel-van-nederlandse-loterij"
+    },
+    {
+      "id": "tulipa-ent-limited",
+      "legal_name": "Tulipa Ent Limited",
+      "country": "MT",
+      "company_register_number": "C101828",
+      "licence": "2165",
+      "brands": ["ComeOn!"],
+      "websites": [
+        { "domain": "comeon.nl", "site": "comeon.nl", "destination": null },
+        { "domain": "getlucky.nl", "site": "getlucky.nl", "destination": null }
+      ],
+      "apps": [
+        {
+          "name": "ComeOn! Real Online Casino",
+          "store": "google-play",
+          "store_id": "com.cogaming.comeoncasino.sga"
+        },
+        { "name": "ComeOn! Casino Slots", "store": "apple-app-store", "store_id": "1070578762" }
+      ],
+      "register_url": "https://kansspelautoriteit.nl/kansspelwijzer/tulipa-ent-limited"
+    }
+  ]
+}

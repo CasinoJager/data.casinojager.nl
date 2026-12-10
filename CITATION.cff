@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this data, cite it with the date of the release you used."
+title: "CasinoJager Data"
+abstract: "Dated records of Dutch gambling licences, their holders and the websites listed in the Ksa register, with observations from public operator pages. Published as pages and JSON in dated releases."
+type: dataset
+authors:
+  - name: "CasinoJager"
+url: "https://data.casinojager.nl"
+repository-code: "https://github.com/CasinoJager/data.casinojager.nl"
+license: CC-BY-4.0
+keywords:
+  - gambling
+  - online casino
+  - licences
+  - Netherlands
+  - Kansspelautoriteit

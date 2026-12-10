@@ -1,0 +1,65 @@
+---
+import DataTable from '@/components/data/DataTable.astro';
+import Kv from '@/components/ui/Kv.astro';
+import Panel from '@/components/ui/Panel.astro';
+import Row from '@/components/ui/Row.astro';
+import { list } from '@/core/format';
+import type { Locale } from '@/i18n';
+import { operator, paymentMethod, site } from '../../data';
+import { messages } from '../../i18n';
+import { to } from '../../links';
+import type { PaymentMethod } from '../../schema';
+
+interface Props {
+  lang: Locale;
+  record: PaymentMethod;
+}
+
+const { lang, record } = Astro.props;
+const t = messages(lang);
+const c = t.tables['payment-methods'].record;
+
+/** One block per direction: its sites, and the other methods each of them documents for it. */
+const directions = [
+  { title: c.deposits, other: c.otherDeposits, ids: record.deposit_sites, field: 'deposit_methods' as const },
+  { title: c.withdrawals, other: c.otherWithdrawals, ids: record.withdrawal_sites, field: 'withdrawal_methods' as const },
+].map((direction) => ({
+  ...direction,
+  rows: direction.ids.map(site).map((entry) => ({
+    entry,
+    others: (entry[direction.field] ?? []).filter((id) => id !== record.id).map((id) => paymentMethod(id).name),
+  })),
+}));
+---
+
+<Panel title={c.method} meta={t.source.pages}>
+  <Kv>
+    <Row label={c.name}><span>{c.asWritten} <span class="text-2">{list(record.labels)}</span></span></Row>
+    <Row label={c.directions}>{c.directionsText(record.deposit_sites.length, record.withdrawal_sites.length)}</Row>
+  </Kv>
+</Panel>
+
+{
+  directions.map((direction) => (
+    <Panel title={direction.title} meta={t.tables.sites.count(direction.rows.length)}>
+      {direction.rows.length > 0 ? (
+        <DataTable lang={lang} label={direction.title} cols="170px minmax(0, 1fr) 200px">
+          <tr slot="head">
+            <th>{t.tables.sites.columns.site}</th>
+            <th>{c.operator}</th>
+            <th>{direction.other}</th>
+          </tr>
+          {direction.rows.map(({ entry, others }) => (
+            <tr>
+              <td class="c-title"><a class="id" href={to(lang, 'sites', entry.id)}>{entry.id}</a></td>
+              <td class="c-sub">{operator(entry.operator).legal_name}</td>
+              <td class="text-2">{others.length > 0 ? list(others) : <span class="dash">–</span>}</td>
+            </tr>
+          ))}
+        </DataTable>
+      ) : (
+        <p class="panel__text">{c.none}</p>
+      )}
+    </Panel>
+  ))
+}

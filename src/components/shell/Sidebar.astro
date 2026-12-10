@@ -1,0 +1,102 @@
+---
+/**
+ * The site tree: markets with their tables, then the project pages. On a narrow screen
+ * the same element is the menu, opened by the link to `#nav` in the header.
+ */
+import Icon from '@/components/ui/Icon.astro';
+import type { IconName } from '@/components/ui/icons';
+import { number } from '@/core/format';
+import { pages, projectPages } from '@/core/paths';
+import { useMessages, type Locale } from '@/i18n';
+import { latestRelease, markets, planned } from '@/markets';
+import Language from './Language.astro';
+import Logo from './Logo.astro';
+
+interface Props {
+  lang: Locale;
+  /** The page shown: "about", "online-casino" or "online-casino/sites". */
+  active?: string;
+}
+
+const { lang, active = '' } = Astro.props;
+const m = useMessages(lang);
+const activeMarket = markets.find((market) => active.split('/')[0] === market.id);
+const current = (key: string) => (key === active ? 'page' : undefined);
+const projectIcon: Record<string, IconName> = { about: 'about', releases: 'releases', api: 'api', cite: 'cite', legal: 'legal' };
+---
+
+<nav class="sidebar" id="nav" aria-label={m.nav.site}>
+  <div class="sidebar__top">
+    <Logo lang={lang} />
+    <a class="icon-button" href="#main" aria-label={m.nav.close}>
+      <Icon name="close" size={19} />
+    </a>
+  </div>
+
+  <div class="nav">
+    <span class="nav__label">{m.nav.markets}</span>
+    <div class="nav__markets">
+      {
+        markets.map((market) => (
+          <details class="market" open={!activeMarket || activeMarket === market}>
+            <summary class="market__row">
+              <Icon name="chevron" size={12} />
+              <a href={pages.market(lang, market.id)}>{market.describe(lang).name}</a>
+            </summary>
+            <ul class="market__tables">
+              <li>
+                <a class="nav__item" href={pages.market(lang, market.id)} aria-current={current(market.id)}>
+                  <Icon name="overview" />
+                  <span class="nav__text">{m.nav.overview}</span>
+                </a>
+              </li>
+              {market.tables.map((table) => (
+                <li>
+                  <a
+                    class="nav__item"
+                    href={pages.table(lang, market.id, table.id)}
+                    aria-current={current(`${market.id}/${table.id}`)}
+                  >
+                    <Icon name={table.icon} />
+                    <span class="nav__text">{table.describe(lang).name}</span>
+                    <span class="nav__count">{number(table.file.count, lang)}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </details>
+        ))
+      }
+      {
+        planned.map((id) => (
+          <div class="market market--soon">
+            <div class="market__row">
+              <Icon name="chevron" size={12} />
+              <span>{m.planned[id]}</span>
+              <span class="soon">{m.nav.soon}</span>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+
+  <div class="nav">
+    <span class="nav__label">{m.nav.project}</span>
+    <ul class="nav__list">
+      {
+        projectPages.map((name) => (
+          <li>
+            <a class="nav__item" href={pages.project(lang, name)} aria-current={current(name)}>
+              <Icon name={projectIcon[name]!} />
+              <span class="nav__text">{m.project[name]}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+
+  <div class="sidebar__lang"><Language lang={lang} names /></div>
+  <span class="sidebar__release">{m.nav.release} <code>{latestRelease}</code></span>
+</nav>

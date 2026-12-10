@@ -1,0 +1,456 @@
+/* Page frame: header, sidebar, content column and footer share one grid. */
+.header,
+.layout,
+.footer {
+  width: 100%;
+  max-width: var(--page);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.skip {
+  position: absolute;
+  top: -40px;
+  left: 8px;
+  z-index: 30;
+  padding: 6px 10px;
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  font-weight: 500;
+}
+
+.skip:focus {
+  top: 8px;
+}
+
+/* Header: logo, search, language. It never holds more than this. */
+.header {
+  height: 52px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.logo {
+  flex: 0 0 var(--side);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding-left: 8px;
+}
+
+.logo img {
+  display: block;
+}
+
+.badge {
+  height: 18px;
+  padding: 0 6px;
+  border-radius: 5px;
+  background: var(--text);
+  color: #fff;
+  font: 500 11px/18px var(--mono);
+}
+
+.search {
+  flex: 1 1 auto;
+  max-width: 420px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 6px 0 10px;
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--muted);
+}
+
+.search input {
+  flex: 1;
+  color: var(--text);
+}
+
+.search:focus-within,
+.field:focus-within {
+  outline: 2px solid var(--here);
+  outline-offset: 0;
+}
+
+kbd {
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.lang {
+  margin-left: auto;
+  display: flex;
+  padding: 2px;
+  border-radius: 8px;
+  background: var(--control);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.lang a {
+  padding: 3px 8px;
+  border-radius: 6px;
+  color: var(--text-2);
+}
+
+.lang a[aria-current] {
+  background: var(--surface);
+  color: var(--text);
+}
+
+.header__touch {
+  display: none;
+}
+
+.icon-button {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon-button .icon {
+  color: var(--text);
+  stroke-width: 2;
+}
+
+/* Layout */
+.layout {
+  padding-top: 8px;
+  display: grid;
+  grid-template-columns: var(--side) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.main {
+  min-width: 0;
+  padding-bottom: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  container: main / inline-size;
+}
+
+/* Sidebar: the market tree and the project pages */
+.sidebar {
+  position: sticky;
+  top: 12px;
+  padding-top: 2px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.sidebar__top,
+.sidebar__lang {
+  display: none;
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.nav__label {
+  padding: 0 8px 4px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.nav__item {
+  height: 28px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 8px;
+  border-radius: var(--radius-control);
+}
+
+.nav__item:hover,
+.market__row:hover {
+  background: rgb(255 255 255 / 0.6);
+}
+
+.nav__item[aria-current] {
+  background: var(--surface);
+  font-weight: 500;
+}
+
+.nav__item[aria-current] .icon {
+  color: var(--here);
+}
+
+.nav__text {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nav__count {
+  font-size: 12px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.market__row {
+  height: 30px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 8px;
+  border-radius: var(--radius-control);
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+}
+
+.market__row::-webkit-details-marker {
+  display: none;
+}
+
+.market__row .icon {
+  stroke-width: 2.4;
+}
+
+.market[open] > .market__row .icon {
+  transform: rotate(90deg);
+}
+
+.market__row a {
+  flex: 1;
+  white-space: nowrap;
+}
+
+.market__row[aria-current] {
+  background: var(--surface);
+}
+
+.market--soon .market__row {
+  color: #8a8a92;
+  font-weight: 400;
+  cursor: default;
+}
+
+.market--soon .market__row:hover {
+  background: none;
+}
+
+.market--soon .icon {
+  color: var(--faint);
+}
+
+.market--soon span:first-of-type {
+  flex: 1;
+}
+
+.market__tables {
+  margin: 1px 0 4px 14px;
+  padding-left: 6px;
+  border-left: 1px solid var(--guide);
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.soon {
+  padding: 0 5px;
+  border-radius: 4px;
+  background: var(--control);
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 16px;
+}
+
+.sidebar__release {
+  padding: 0 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.sidebar__release code {
+  font-size: 11.5px;
+}
+
+/* Footer: text only, pinned to the bottom of short pages */
+.footer {
+  margin-top: auto;
+  padding-top: 24px;
+  padding-bottom: 32px;
+  display: grid;
+  grid-template-columns: var(--side) minmax(0, 1fr);
+  gap: 20px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.footer__brand {
+  padding-left: 8px;
+}
+
+.footer__notes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+}
+
+.footer__notes > :last-child {
+  margin-left: auto;
+}
+
+/* Narrow screens: the tree moves into a full-screen menu opened from the header */
+@media (max-width: 899px) {
+  .header {
+    gap: 0;
+    padding-inline: 4px;
+  }
+
+  .logo {
+    flex: 1;
+    padding-left: 12px;
+  }
+
+  .header .search,
+  .header .lang {
+    display: none;
+  }
+
+  .header__touch {
+    display: flex;
+  }
+
+  .layout {
+    display: block;
+    padding-top: 4px;
+  }
+
+  .sidebar {
+    display: none;
+  }
+
+  .sidebar:target {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: flex;
+    gap: 8px;
+    padding: 0 10px 26px;
+    overflow-y: auto;
+    background: var(--bg);
+    font-size: 14px;
+  }
+
+  .sidebar__top {
+    height: 52px;
+    margin-inline: -6px;
+    display: flex;
+    align-items: center;
+  }
+
+  .sidebar__top .logo {
+    padding-left: 12px;
+  }
+
+  .nav {
+    gap: 0;
+  }
+
+  .nav__label {
+    padding: 4px 6px 8px;
+  }
+
+  .nav__list,
+  .nav__markets {
+    border-radius: var(--radius);
+    background: var(--surface);
+    overflow: hidden;
+  }
+
+  .nav__item,
+  .market__row {
+    height: 46px;
+    padding: 0 12px;
+    border-radius: 0;
+    gap: 10px;
+  }
+
+  .nav__list > li + li .nav__item,
+  .nav__markets > * + * > .market__row,
+  .market__tables > li + li .nav__item {
+    border-top: 1px solid var(--line);
+  }
+
+  .nav__item[aria-current] {
+    background: none;
+  }
+
+  .nav__count {
+    font-size: 13px;
+    color: var(--text-2);
+  }
+
+  .market__tables {
+    margin: 0 0 0 18px;
+    padding: 0;
+    gap: 0;
+  }
+
+  .sidebar__lang {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 3px;
+    border-radius: 10px;
+    background: var(--control);
+  }
+
+  .sidebar__lang a {
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    color: var(--text-2);
+  }
+
+  .sidebar__lang a[aria-current] {
+    background: var(--surface);
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .sidebar__release {
+    margin-top: auto;
+    padding: 12px 6px 0;
+  }
+
+  .footer {
+    padding: 18px 16px 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .footer__brand {
+    padding: 0;
+  }
+
+  .footer__notes {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .footer__notes > :last-child {
+    margin: 0;
+  }
+}

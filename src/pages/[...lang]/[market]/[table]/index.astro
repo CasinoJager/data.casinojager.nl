@@ -1,0 +1,54 @@
+---
+/** A table: its heading and links to its JSON, then the list the market provides for it. */
+import Cite from '@/components/data/Cite.astro';
+import Title from '@/components/ui/Title.astro';
+import { number } from '@/core/format';
+import { files, pages } from '@/core/paths';
+import { breadcrumbs, publisher, tableDataset } from '@/core/structured';
+import { localeOf, localeParam, locales, useMessages } from '@/i18n';
+import Page from '@/layouts/Page.astro';
+import { findMarket, findTable, markets } from '@/markets';
+
+export const getStaticPaths = () =>
+  locales.flatMap((lang) =>
+    markets.flatMap((market) => market.tables.map((table) => ({ params: { lang: localeParam(lang), market: market.id, table: table.id } }))),
+  );
+
+const lang = localeOf(Astro.params.lang);
+const market = findMarket(Astro.params.market);
+const table = findTable(market, Astro.params.table);
+const m = useMessages(lang);
+const about = table.describe(lang);
+const marketName = market.describe(lang).name;
+const crumbs = [{ text: marketName, href: pages.market(lang, market.id) }];
+const { List } = table;
+---
+
+<Page
+  lang={lang}
+  title={`${about.name} · ${marketName}`}
+  description={about.lead}
+  active={`${market.id}/${table.id}`}
+  json={files.table(market.id, table.id)}
+  scripts={['table']}
+  structured={[
+    ...publisher(lang),
+    tableDataset(lang, market, table),
+    breadcrumbs([...crumbs, { text: about.name, href: pages.table(lang, market.id, table.id) }]),
+  ]}
+>
+  <Title
+    title={about.name}
+    count={number(table.file.count, lang)}
+    lead={about.lead}
+    crumbs={crumbs}
+    crumbsLabel={m.nav.breadcrumb}
+  >
+    <Fragment slot="actions">
+      <a class="button" href={files.table(market.id, table.id)}><code>{table.id}.json</code></a>
+      <a class="button" href={files.schema(market.id, table.id)}>{m.common.schema}</a>
+      <Cite lang={lang} title={`${marketName}: ${about.name}`} release={market.release} />
+    </Fragment>
+  </Title>
+  <List lang={lang} />
+</Page>

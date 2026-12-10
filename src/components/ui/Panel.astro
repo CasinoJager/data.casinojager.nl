@@ -1,0 +1,18 @@
+---
+/** A white block of content with a heading. `meta` is the short note on the right. */
+interface Props {
+  title: string;
+  count?: string | number;
+  meta?: string;
+}
+
+const { title, count, meta } = Astro.props;
+---
+
+<section class="panel">
+  <div class="panel__head">
+    <h2>{title}{count !== undefined && <>{' '}<span class="count">{count}</span></>}</h2>
+    <slot name="meta">{meta && <span class="meta">{meta}</span>}</slot>
+  </div>
+  <slot />
+</section>

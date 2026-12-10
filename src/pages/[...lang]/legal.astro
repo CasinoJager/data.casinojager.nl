@@ -1,0 +1,35 @@
+---
+/** What the site is and is not, its sources, reuse, privacy, trademarks and where to find help. */
+import Kv from '@/components/ui/Kv.astro';
+import Row from '@/components/ui/Row.astro';
+import Title from '@/components/ui/Title.astro';
+import { pages } from '@/core/paths';
+import { breadcrumbs, publisher, webPage } from '@/core/structured';
+import { localeOf, localePaths, useMessages } from '@/i18n';
+import Page from '@/layouts/Page.astro';
+import { site } from '@/site';
+
+export const getStaticPaths = localePaths;
+
+const lang = localeOf(Astro.params.lang);
+const l = useMessages(lang).legal;
+const path = pages.project(lang, 'legal');
+---
+
+<Page
+  lang={lang}
+  title={l.title}
+  description={l.lead}
+  active="legal"
+  structured={[...publisher(lang), webPage(lang, path, l.title, l.lead), breadcrumbs([{ text: l.title, href: path }])]}
+>
+  <Title title={l.title} lead={l.lead} />
+  <section class="panel panel--plain">
+    <Kv>
+      {l.rows.map(([label, text]) => <Row label={label!}>{text}</Row>)}
+      <Row label={l.help}>
+        <span>{l.helpText} <a class="link" href={site.gamblingHelp.url} rel="external">{site.gamblingHelp.name}</a>.</span>
+      </Row>
+    </Kv>
+  </section>
+</Page>

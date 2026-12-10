@@ -1,0 +1,39 @@
+---
+/** Heading of a page: breadcrumbs, title, optional count and status, lead, actions. */
+import type { Link, Rich as RichText } from '@/core/market';
+import Rich from './Rich.astro';
+
+interface Props {
+  title: string;
+  count?: string;
+  tag?: string;
+  lead?: RichText | string;
+  crumbs?: Link[];
+  crumbsLabel?: string;
+}
+
+const { title, count, tag, lead, crumbs = [], crumbsLabel } = Astro.props;
+---
+
+<div class="title">
+  <div class="title__text">
+    {
+      crumbs.length > 0 && (
+        <nav class="crumbs" aria-label={crumbsLabel}>
+          {crumbs.map((crumb, position) => (
+            <>
+              {position > 0 && <span>/</span>}
+              <a href={crumb.href}>{crumb.text}</a>
+            </>
+          ))}
+        </nav>
+      )
+    }
+    <div class="title__line">
+      <h1>{title}{count && <>{' '}<span class="count">{count}</span></>}</h1>
+      {tag && <span class="tag tag--status">{tag}</span>}
+    </div>
+    {lead && <p class="title__lead"><Rich text={lead} /></p>}
+  </div>
+  {Astro.slots.has('actions') && <div class="title__actions"><slot name="actions" /></div>}
+</div>

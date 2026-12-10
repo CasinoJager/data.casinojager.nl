@@ -1,0 +1,51 @@
+---
+/** The tables of a market: what each holds, how many records, and where its JSON is. */
+import Icon from '@/components/ui/Icon.astro';
+import Panel from '@/components/ui/Panel.astro';
+import { number } from '@/core/format';
+import type { MarketDefinition } from '@/core/market';
+import { files, pages } from '@/core/paths';
+import { useMessages, type Locale } from '@/i18n';
+import DataTable from './DataTable.astro';
+
+interface Props {
+  lang: Locale;
+  market: MarketDefinition;
+}
+
+const { lang, market } = Astro.props;
+const m = useMessages(lang);
+---
+
+<Panel title={m.common.tables}>
+  <span class="meta" slot="meta">{m.common.release} <code>{market.release}</code></span>
+  <DataTable lang={lang} label={m.common.tables} cols="22px 132px minmax(0, 1fr) 64px 236px" tall>
+    <tr slot="head">
+      <th></th>
+      <th>{m.common.table}</th>
+      <th>{m.common.contents}</th>
+      <th class="num">{m.common.records}</th>
+      <th>{m.common.json}</th>
+    </tr>
+    {
+      market.tables.map((table) => {
+        const about = table.describe(lang);
+        const path = files.table(market.id, table.id);
+        return (
+          <tr>
+            <td class="c-hide"><Icon name={table.icon} /></td>
+            <td class="c-title"><a class="name" href={pages.table(lang, market.id, table.id)}>{about.name}</a></td>
+            <td class="c-sub text-2">{about.contents}</td>
+            <td class="num c-aside">{number(table.file.count, lang)}</td>
+            <td class="path">
+              <a href={path}><code>{path}</code></a>
+              <button type="button" class="icon-action" data-copy={path} aria-label={m.common.copyPath}>
+                <Icon name="copy" size={14} />
+              </button>
+            </td>
+          </tr>
+        );
+      })
+    }
+  </DataTable>
+</Panel>

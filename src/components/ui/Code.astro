@@ -1,0 +1,23 @@
+---
+/** A block of text to copy: a command, a citation. `output` is shown after it in green. */
+import Icon from './Icon.astro';
+
+interface Props {
+  text: string;
+  output?: string;
+  copyLabel?: string;
+}
+
+const { text, output, copyLabel } = Astro.props;
+---
+
+<div class="code-box">
+  <pre class="code">{text}{output && <span class="out">{`\n${output}`}</span>}</pre>
+  {
+    copyLabel && (
+      <button type="button" class="icon-action" data-copy={text} aria-label={copyLabel}>
+        <Icon name="copy" size={14} />
+      </button>
+    )
+  }
+</div>

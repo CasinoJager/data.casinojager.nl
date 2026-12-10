@@ -1,0 +1,49 @@
+---
+/**
+ * Search across every market. The page is a form and an empty result area; the script in
+ * `src/scripts/search.ts` loads /search.json and fills it in.
+ */
+import Icon from '@/components/ui/Icon.astro';
+import Title from '@/components/ui/Title.astro';
+import { files, pages } from '@/core/paths';
+import { publisher } from '@/core/structured';
+import { localeOf, localePaths, useMessages } from '@/i18n';
+import Page from '@/layouts/Page.astro';
+import { markets } from '@/markets';
+
+export const getStaticPaths = localePaths;
+
+const lang = localeOf(Astro.params.lang);
+const s = useMessages(lang).search;
+
+/** What the script needs to name a result: the tables in page order, and the copy of its states. */
+const tables = markets.flatMap((market) =>
+  market.tables.map((table) => ({
+    key: `${market.id}/${table.id}`,
+    name: table.describe(lang).name,
+    market: market.describe(lang).name,
+  })),
+);
+const { hint, loading, found, none, all, failedTitle, failedText, retry, open } = s;
+const copy = { hint, loading, found, none, all, failedTitle, failedText, retry, open };
+---
+
+<Page lang={lang} title={s.title} description={s.lead} noindex scripts={['search']} structured={publisher(lang)}>
+  <Title title={s.title} lead={s.lead} />
+  <form class="field field--large" role="search" data-search-form>
+    <Icon name="search" size={16} />
+    <input type="search" name="q" placeholder={s.placeholder} aria-label={s.label} autocomplete="off" />
+    <kbd>Esc</kbd>
+  </form>
+  <div
+    class="stack"
+    aria-live="polite"
+    data-search-results
+    data-index={files.search()}
+    data-record={pages.record(lang, '{market}', '{table}', '{id}')}
+    data-tables={JSON.stringify(tables)}
+    data-strings={JSON.stringify(copy)}
+  >
+    <noscript><p class="panel panel__text panel__text--alone">{s.noScript}</p></noscript>
+  </div>
+</Page>

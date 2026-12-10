@@ -1,0 +1,45 @@
+---
+/** The JSON twin of a record page: the published text, a curl line, and where its schema is. */
+import Icon from '@/components/ui/Icon.astro';
+import Json from '@/components/ui/Json.astro';
+import { useMessages, type Locale } from '@/i18n';
+import { site } from '@/site';
+
+interface Props {
+  lang: Locale;
+  /** The text exactly as it is published at `path`. */
+  text: string;
+  path: string;
+  schema: string;
+  release: string;
+}
+
+const { lang, text, path, schema, release } = Astro.props;
+const m = useMessages(lang);
+const curl = `curl -s ${site.origin}${path}`;
+---
+
+<aside class="panel aside record__aside" aria-label="JSON">
+  <div class="aside__bar">
+    <label><input class="sr-only" type="radio" name="show" id="show-json" checked />JSON</label>
+    <label><input class="sr-only" type="radio" name="show" id="show-curl" />cURL</label>
+    <span class="aside__tools">
+      <button type="button" class="icon-action" data-copy-url={path} data-copy-curl={curl} aria-label={m.record.copyJson}>
+        <Icon name="copy" size={14} />
+      </button>
+      <a class="icon-action" href={path} aria-label={m.record.openJson}>
+        <Icon name="open" size={14} />
+      </a>
+    </span>
+  </div>
+  <div class="aside__body">
+    <div class="aside__json"><Json text={text} /></div>
+    <pre class="code aside__curl">{curl}</pre>
+  </div>
+  <div class="aside__foot">
+    <code>{path}</code>
+    <span>
+      {m.record.schema}{' '}<a class="link" href={schema}>{schema.split('/').at(-1)}</a> · {m.record.release}{' '}{release}
+    </span>
+  </div>
+</aside>

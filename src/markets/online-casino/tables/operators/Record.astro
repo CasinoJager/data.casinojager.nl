@@ -1,0 +1,100 @@
+---
+import DataTable from '@/components/data/DataTable.astro';
+import Kv from '@/components/ui/Kv.astro';
+import Panel from '@/components/ui/Panel.astro';
+import Row from '@/components/ui/Row.astro';
+import { bareUrl, country } from '@/core/format';
+import type { Locale } from '@/i18n';
+import { licence } from '../../data';
+import { messages } from '../../i18n';
+import { to } from '../../links';
+import Register from '../../parts/Register.astro';
+import type { Operator } from '../../schema';
+
+interface Props {
+  lang: Locale;
+  record: Operator;
+}
+
+const { lang, record } = Astro.props;
+const t = messages(lang);
+const o = t.tables.operators;
+const c = o.record;
+const permit = licence(record.licence);
+---
+
+<Panel title={c.panel} meta={t.source.register}>
+  <Kv>
+    <Row label={c.legalName}>{record.legal_name}</Row>
+    <Row label={o.columns.country}>{country(record.country, lang)}</Row>
+    <Row label={o.columns.register}><code>{record.company_register_number}</code></Row>
+    <Row label={o.columns.licence}>
+      <span>
+        <a class="id" href={to(lang, 'licences', permit.id)}>{permit.id}</a>
+        <span class="meta">
+          {' '}· {permit.scope.map((scope) => t.scopeShort[scope].toLowerCase()).join(', ')} · {c.until(permit.valid_until)}
+        </span>
+      </span>
+    </Row>
+    {
+      record.brands.length > 0 && (
+        <Row label={o.columns.brands}>
+          <ul class="chips">{record.brands.map((brand) => <li class="chip">{brand}</li>)}</ul>
+        </Row>
+      )
+    }
+    <Row label={t.registerEntry}><Register url={record.register_url} /></Row>
+  </Kv>
+</Panel>
+
+<Panel title={c.websites} count={record.websites.length}>
+  <DataTable lang={lang} label={c.websites} cols="230px 110px minmax(0, 1fr)">
+    <tr slot="head">
+      <th>{c.website}</th>
+      <th>{c.inMarket}</th>
+      <th>{c.registerNote}</th>
+    </tr>
+    {
+      record.websites.map((website) => (
+        <tr>
+          <td class="c-title"><code>{website.domain}</code></td>
+          <td class="c-aside">
+            {website.site ? (
+              <a class="link" href={to(lang, 'sites', website.site)}>{c.siteRecord}</a>
+            ) : (
+              <span class="meta">{c.notInMarket}</span>
+            )}
+          </td>
+          <td class="c-sub">
+            {website.destination ? (
+              <>{c.destination} <code>{bareUrl(website.destination)}</code></>
+            ) : (
+              <span class="dash">–</span>
+            )}
+          </td>
+        </tr>
+      ))
+    }
+  </DataTable>
+</Panel>
+
+{
+  record.apps.length > 0 && (
+    <Panel title={c.apps} meta={c.appsMeta(record.apps.length)}>
+      <DataTable lang={lang} label={c.apps} cols="minmax(0, 1fr) 100px 150px">
+        <tr slot="head">
+          <th>{c.app}</th>
+          <th>{c.store}</th>
+          <th>{c.storeId}</th>
+        </tr>
+        {record.apps.map((app) => (
+          <tr>
+            <td class="c-title">{app.name}</td>
+            <td class="c-aside">{t.store[app.store]}</td>
+            <td class="c-sub"><code>{app.store_id}</code></td>
+          </tr>
+        ))}
+      </DataTable>
+    </Panel>
+  )
+}

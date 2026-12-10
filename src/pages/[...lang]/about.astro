@@ -1,0 +1,57 @@
+---
+/** About the data: what is recorded, how, and what is left out. */
+import Kv from '@/components/ui/Kv.astro';
+import Panel from '@/components/ui/Panel.astro';
+import Row from '@/components/ui/Row.astro';
+import Title from '@/components/ui/Title.astro';
+import { pages } from '@/core/paths';
+import { breadcrumbs, publisher, webPage } from '@/core/structured';
+import { localeOf, localePaths, useMessages } from '@/i18n';
+import Page from '@/layouts/Page.astro';
+import { site } from '@/site';
+
+export const getStaticPaths = localePaths;
+
+const lang = localeOf(Astro.params.lang);
+const m = useMessages(lang);
+const a = m.about;
+const path = pages.project(lang, 'about');
+const [looking, how, leftOut] = a.sections;
+---
+
+<Page
+  lang={lang}
+  title={a.title}
+  description={a.lead}
+  active="about"
+  structured={[
+    ...publisher(lang),
+    webPage(lang, path, a.title, a.lead, { '@type': 'AboutPage' }),
+    breadcrumbs([{ text: a.title, href: path }]),
+  ]}
+>
+  <Title title={a.title} lead={a.lead} />
+  <div class="grid-2">
+    <div class="stack">
+      {
+        [looking, how].map((section) => (
+          <Panel title={section!.title}>
+            <Kv>{section!.rows.map(([label, text]) => <Row label={label!}>{text}</Row>)}</Kv>
+          </Panel>
+        ))
+      }
+    </div>
+    <div class="stack">
+      <Panel title={leftOut!.title}>
+        <Kv>{leftOut!.rows.map(([label, text]) => <Row label={label!}>{text}</Row>)}</Kv>
+      </Panel>
+      <Panel title={a.corrections}>
+        <Kv>
+          {a.correctionsRows.map(([label, text]) => <Row label={label!}>{text}</Row>)}
+          <Row label={a.repository}><a class="link" href={site.repository}>{site.repository.replace('https://', '')}</a></Row>
+          <Row label={a.cite}><a class="link" href={pages.project(lang, 'cite')}>{a.citeLink}</a></Row>
+        </Kv>
+      </Panel>
+    </div>
+  </div>
+</Page>

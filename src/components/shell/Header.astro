@@ -1,0 +1,33 @@
+---
+/** Logo, search and language. The header never holds more than this. */
+import Icon from '@/components/ui/Icon.astro';
+import { pages } from '@/core/paths';
+import { useMessages, type Locale } from '@/i18n';
+import Language from './Language.astro';
+import Logo from './Logo.astro';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const m = useMessages(lang);
+---
+
+<header class="header">
+  <Logo lang={lang} />
+  <form class="search" role="search" action={pages.search(lang)}>
+    <Icon name="search" />
+    <input type="search" name="q" placeholder={m.search.placeholder} aria-label={m.search.label} data-site-search />
+    <kbd>/</kbd>
+  </form>
+  <nav class="lang" aria-label={m.nav.language}><Language lang={lang} /></nav>
+  <div class="header__touch">
+    <a class="icon-button" href={pages.search(lang)} aria-label={m.search.label}>
+      <Icon name="search" size={19} />
+    </a>
+    <a class="icon-button" href="#nav" aria-label={m.nav.menu}>
+      <Icon name="menu" size={19} />
+    </a>
+  </div>
+</header>

@@ -1,0 +1,13 @@
+---
+/** Text with links in it. */
+import type { Rich } from '@/core/market';
+
+interface Props {
+  text: Rich | string;
+}
+
+const { text } = Astro.props;
+const parts = typeof text === 'string' ? [text] : text;
+---
+
+{parts.map((part) => (typeof part === 'string' ? part : <a class="link" href={part.href}>{part.text}</a>))}

@@ -1,0 +1,64 @@
+---
+import DataTable from '@/components/data/DataTable.astro';
+import Num from '@/components/ui/Num.astro';
+import { country } from '@/core/format';
+import { files } from '@/core/paths';
+import type { Locale } from '@/i18n';
+import { MARKET, licence, operators } from '../../data';
+import { messages } from '../../i18n';
+import { to } from '../../links';
+import SiteList from '../../parts/SiteList.astro';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const c = messages(lang).tables.operators;
+const rows = operators.records.toSorted((a, b) => a.legal_name.localeCompare(b.legal_name, lang));
+---
+
+<section class="panel">
+  <DataTable
+    lang={lang}
+    label={c.name}
+    cols="minmax(0, 1fr) 84px 92px 58px 54px 130px 44px"
+    filter={c.filter}
+    total={c.count(rows.length)}
+    toggles={[
+      { flag: 'site', label: c.hasSite },
+      { flag: 'apps', label: c.hasApps },
+    ]}
+  >
+    <tr slot="head">
+      <th data-sort="text" aria-sort="ascending">{c.columns.operator}</th>
+      <th data-sort="text">{c.columns.country}</th>
+      <th data-sort="text">{c.columns.register}</th>
+      <th data-sort="number">{c.columns.licence}</th>
+      <th class="num" data-sort="number">{c.columns.brands}</th>
+      <th>{c.columns.sites}</th>
+      <th class="num" data-sort="number">{c.columns.apps}</th>
+    </tr>
+    {
+      rows.map((row) => {
+        const sites = licence(row.licence).sites;
+        const flags = [sites.length > 0 && 'site', row.apps.length > 0 && 'apps'].filter(Boolean).join(' ');
+        return (
+          <tr data-search={`${row.legal_name} ${row.company_register_number}`.toLowerCase()} data-flags={flags}>
+            <td class="c-title"><a class="name" href={to(lang, 'operators', row.id)}>{row.legal_name}</a></td>
+            <td class="c-sub">{country(row.country, lang)}</td>
+            <td><code>{row.company_register_number}</code></td>
+            <td class="c-aside"><code>{row.licence}</code></td>
+            <td class="num" data-label={c.units.brands}><Num lang={lang} value={row.brands.length} /></td>
+            <td><SiteList ids={sites} /></td>
+            <td class="num" data-label={c.units.apps}><Num lang={lang} value={row.apps.length} /></td>
+          </tr>
+        );
+      })
+    }
+    <div class="panel__foot" slot="foot">
+      <span>{c.note}</span>
+      <span class="end"><code>{files.table(MARKET, 'operators')}</code></span>
+    </div>
+  </DataTable>
+</section>

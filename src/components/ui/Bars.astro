@@ -1,0 +1,25 @@
+---
+/** Labelled values with a bar each, as a share of one total. */
+import { share } from '@/core/format';
+
+interface Props {
+  label: string;
+  rows: { label: string; value: number }[];
+  total: number;
+  narrow?: boolean;
+}
+
+const { label, rows, total, narrow = false } = Astro.props;
+---
+
+<ul class:list={['bars', { 'bars--narrow': narrow }]} aria-label={label}>
+  {
+    rows.map((row) => (
+      <li>
+        <span>{row.label}</span>
+        <span class="bar" style={`--share: ${share(row.value, total)}`} aria-hidden="true"><span></span></span>
+        <span>{row.value}</span>
+      </li>
+    ))
+  }
+</ul>

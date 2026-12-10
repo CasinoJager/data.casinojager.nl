@@ -1,0 +1,73 @@
+---
+import Kv from '@/components/ui/Kv.astro';
+import Panel from '@/components/ui/Panel.astro';
+import Rich from '@/components/ui/Rich.astro';
+import Row from '@/components/ui/Row.astro';
+import type { Locale } from '@/i18n';
+import { confirmed, licence, operator, paymentMethod } from '../../data';
+import { messages } from '../../i18n';
+import { link, to } from '../../links';
+import Holder from '../../parts/Holder.astro';
+import Register from '../../parts/Register.astro';
+import Term from '../../parts/Term.astro';
+import type { Site } from '../../schema';
+
+interface Props {
+  lang: Locale;
+  record: Site;
+}
+
+const { lang, record } = Astro.props;
+const t = messages(lang);
+const c = t.tables.sites.record;
+const holder = operator(record.operator);
+const permit = licence(record.licence);
+
+const methods = (ids: string[] | null) => ids?.map(paymentMethod) ?? null;
+const directions = [
+  { label: c.deposits, methods: methods(record.deposit_methods) },
+  { label: c.withdrawals, methods: methods(record.withdrawal_methods) },
+];
+---
+
+<Panel title={c.licence} meta={t.source.register}>
+  <Kv>
+    <Row label={c.operator}><Holder lang={lang} operator={holder} /></Row>
+    <Row label={c.licence}><span><a class="id" href={to(lang, 'licences', permit.id)}>{permit.id}</a></span></Row>
+    <Row label={c.scope}>{permit.scope.map((scope) => t.scope[scope]).join(', ')}</Row>
+    <Row label={c.valid}>
+      <Term lang={lang} licence={permit} />
+      {!confirmed(permit) && <span class="meta"><Rich text={c.termNote(link(lang, 'licences', permit.id, permit.id))} /></span>}
+    </Row>
+    <Row label={t.registerEntry}><Register url={permit.register_url} /></Row>
+  </Kv>
+</Panel>
+
+<Panel title={c.payments} meta={t.source.pages}>
+  <Kv>
+    {
+      directions.map((direction) => (
+        <Row label={direction.label}>
+          {direction.methods ? (
+            <ul class="chips">
+              {direction.methods.map((method) => (
+                <li><a class="chip" href={to(lang, 'payment-methods', method.id)}>{method.name}</a></li>
+              ))}
+            </ul>
+          ) : (
+            <span class="muted">{t.missing.documented}</span>
+          )}
+        </Row>
+      ))
+    }
+    <Row label={c.payout}>
+      {
+        record.payout_destination ? (
+          <span lang="nl">{record.payout_destination}</span>
+        ) : (
+          <span class="muted">{t.missing.documented}</span>
+        )
+      }
+    </Row>
+  </Kv>
+</Panel>

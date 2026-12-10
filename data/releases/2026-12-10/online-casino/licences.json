@@ -1,0 +1,429 @@
+{
+  "schema_version": 1,
+  "market": "online-casino",
+  "table": "licences",
+  "release": "2026-12-10",
+  "count": 30,
+  "records": [
+    {
+      "id": "1631",
+      "operator": "holland-gaming-technology-ltd",
+      "valid_from": "2022-09-20",
+      "valid_until": "2027-09-20",
+      "scope": ["house-banked"],
+      "sites": ["www.oranjepalace.nl"],
+      "register_url": "https://kansspelautoriteit.nl/kansspelwijzer/holland-gaming-technology-ltd",
+      "decision": {
+        "url": "https://kansspelautoriteit.nl/holland-gaming-technology-ltd",
+        "valid_from": "2022-09-20",
+        "valid_until": "2027-09-20"
+      }
+    },
+    {
+      "id": "1729",
+      "operator": "tonybet-ou",
+      "valid_from": "2022-11-15",
+      "valid_until": "2027-11-15",
+      "scope": ["house-banked", "peer-to-peer"],
+      "sites": ["tonybet.nl"],
+      "register_url": "https://kansspelautoriteit.nl/kansspelwijzer/tonybet-ou",
+      "decision": {
+        "url": "https://kansspelautoriteit.nl/tonybet-ou",
+        "valid_from": "2022-11-15",
+        "valid_until": "2027-11-15"
+      }
+    },
+    {
+      "id": "1730",
+      "operator": "optdeck-service-limited",
+      "valid_from": "2022-06-08",
+      "valid_until": "2027-06-08",
+      "scope": ["house-banked", "peer-to-peer"],
+      "sites": ["unibet.nl"],
+      "register_url": "https://kansspelautoriteit.nl/kansspelwijzer/optdeck-service-limited",
+      "decision": {
+        "url": "https://kansspelautoriteit.nl/optdeck-service-limited",
+        "valid_from": "2022-06-08",
+        "valid_until": "2027-06-08"
+      }
+    },
+    {
+      "id": "1830",
+      "operator": "cortex-holding-s-a",
+      "valid_from": "2022-03-09",
+      "valid_until": "2027-03-09",
+      "scope": ["house-banked"],
+      "sites": ["circus.nl"],
+      "register_url": "https://kansspelautoriteit.nl/kansspelwijzer/cortex-holding-s-a",
+      "decision": {
+        "url": "https://kansspelautoriteit.nl/cortex-holding-sa-voorheen-betca-b-v",
+        "valid_from": "2022-03-09",
+        "valid_until": "2027-03-09"
+      }
+    },
+    {
+      "id": "1831",
+      "operator": "h-online-b-v",
+      "valid_from": "2023-10-02",
+      "valid_until": "2028-10-02",
+      "scope": ["house-banked"],
+      "sites": ["hommerson.nl"],
+      "register_url": "https://kansspelautoriteit.nl/kansspelwijzer/h-online-b-v",
+      "decision": {
+        "url": "https://kansspelautoriteit.nl/h-online-b-v",
+        "valid_from": "2023-10-03",
+        "valid_until": "2028-10-03"
+      }
+    },
+    {
+      "id": "1832",
+      "operator": "casino-de-spa",
+      "valid_from": "2022-02-02",
+      "valid_until": "2027-02-02",
+      "scope": ["house-banked"],
+      "sites": ["casino777.nl"],
+      "register_url": "https://kansspelautoriteit.nl/kansspelwijzer/casino-de-spa",
+      "decision": {
+        "url": "https://kansspelautoriteit.nl/casino-de-spa",
+        "valid_from": "2022-02-02",
+        "valid_until": "2027-02-02"
+      }
+    },
+    {
+      "id": "1949",
+      "operator": "smart-gaming-b-v",
+      "valid_from": "2022-09-13",
+      "valid_until": "2027-09-13",
+      "scope": ["house-banked"],
+      "sites": ["betnation.nl"],
+      "register_url": "https://kansspelautoriteit.nl/kansspelwijzer/smart-gaming-b-v",
+      "decision": {
+        "url": "https://kansspelautoriteit.nl/smart-gaming-b-v",
+        "valid_from": "2022-09-13",
+        "valid_until": "2027-09-13"
+      }
+    },
+    {
+      "id": "1970",
+      "operator": "leovegas-gaming-p-l-c",
+      "valid_from": "2023-09-08",
+      "valid_until": "2028-09-08",
+      "scope": ["house-banked"],
+      "sites": ["leovegas.nl"],
+      "register_url": "https://kansspelautoriteit.nl/kansspelwijzer/leovegas-gaming-p-l-c",
+      "decision": {
+        "url": "https://kansspelautoriteit.nl/leovegas-gaming-p-l-c",
+        "valid_from": "2023-09-08",
+        "valid_until": "2028-09-08"
+      }
+    },
+    {
+      "id": "1976",
+      "operator": "711-b-v",
+      "valid_from": "2022-03-16",
+      "valid_until": "2027-03-16",
+      "scope": ["house-banked"],
+      "sites": ["711.nl"],
+      "register_url": "https://kansspelautoriteit.nl/kansspelwijzer/711-b-v",
+      "decision": {
+        "url": "https://kansspelautoriteit.nl/711-b-v",
+        "valid_from": "2022-03-16",
+        "valid_until": "2027-03-16"
+      }
+    },
+    {
+      "id": "2008",
+      "operator": "joi-i-limited",
+      "valid_from": "2022-02-09",
+      "valid_until": "2027-02-09",
+      "scope": ["house-banked"],
+      "sites": [],
+      "register_url": "https://kansspelautoriteit.nl/kansspelwijzer/joi-i-limited",
+      "decision": {
+        "url": "https://kansspelautoriteit.nl/joi-i-limited",
+        "valid_from": "2022-02-09",
+        "valid_until": "2027-02-09"
+      }
+    },
+    {
+      "id": "2009",
+      "operator": "joi-ii-limited",
+      "valid_from": "2022-02-09",
+      "valid_until": "2027-02-09",
+      "scope": ["house-banked"],
+      "sites": [],
+      "register_url": "https://kansspelautoriteit.nl/kansspelwijzer/joi-ii-limited",
+      "decision": {
+        "url": "https://kansspelautoriteit.nl/joi-ii-limited",
+        "valid_from": "2022-02-09",
+        "valid_until": "2027-02-09"
+      }
+    },
+    {
+      "id": "2080",
+      "operator": "21-heads-up-limited",
+      "valid_from": "2023-07-19",
+      "valid_until": "2028-07-19",
+      "scope": ["house-banked"],
+      "sites": ["betmgm.nl"],
+      "register_url": "https://kansspelautoriteit.nl/kansspelwijzer/21-heads-up-limited",
+      "decision": {
+        "url": "https://kansspelautoriteit.nl/21-heads-limited",
+        "valid_from": "2023-07-19",
+        "valid_until": null
+      }
+    },
+    {
+      "id": "2157",
+      "operator": "new-future-games-b-v",
+      "valid_from": "2024-07-17",
+      "valid_until": "2029-07-17",
+      "scope": ["house-banked", "peer-to-peer"],
+      "sites": [],
+      "register_url": "https://kansspelautoriteit.nl/kansspelwijzer/new-future-games-b-v",
+      "decision": {
+        "url": "https://kansspelautoriteit.nl/new-future-games-b-v",
+        "valid_from": "2024-07-17",
+        "valid_until": "2029-07-17"
+      }
+    },
+    {
+      "id": "2161",
+      "operator": "one-casino-limited",
+      "valid_from": "2022-10-05",
+      "valid_until": "2027-10-05",
+      "scope": ["house-banked"],
+      "sites": ["nl.onecasino.com"],
+      "register_url": "https://kansspelautoriteit.nl/kansspelwijzer/one-casino-limited",
+      "decision": {
+        "url": "https://kansspelautoriteit.nl/one-casino-limited",
+        "valid_from": "2022-10-05",
+        "valid_until": "2027-10-05"
+      }
+    },
+    {
+      "id": "2165",
+      "operator": "tulipa-ent-limited",
+      "valid_from": "2022-09-06",
+      "valid_until": "2027-09-06",
+      "scope": ["house-banked"],
+      "sites": ["comeon.nl", "getlucky.nl"],
+      "register_url": "https://kansspelautoriteit.nl/kansspelwijzer/tulipa-ent-limited",
+      "decision": {
+        "url": "https://kansspelautoriteit.nl/tulipa-ent-limited",
+        "valid_from": "2022-09-06",
+        "valid_until": "2027-09-06"
+      }
+    },
+    {
+      "id": "2187",
+      "operator": "scgo-limited",
+      "valid_from": "2023-06-23",
+      "valid_until": "2028-06-28",
+      "scope": ["house-banked"],
+      "sites": ["vbet.nl"],
+      "register_url": "https://kansspelautoriteit.nl/kansspelwijzer/scgo-limited",
+      "decision": {
+        "url": "https://kansspelautoriteit.nl/scgo-limited",
+        "valid_from": "2023-06-23",
+        "valid_until": "2028-06-23"
+      }
+    },
+    {
+      "id": "2250",
+      "operator": "icasino-b-v",
+      "valid_from": "2024-05-22",
+      "valid_until": "2029-05-22",
+      "scope": ["house-banked"],
+      "sites": ["hardrockcasino.nl"],
+      "register_url": "https://kansspelautoriteit.nl/kansspelwijzer/icasino-b-v",
+      "decision": {
+        "url": "https://kansspelautoriteit.nl/icasino-b-v",
+        "valid_from": "2024-05-22",
+        "valid_until": "2029-05-22"
+      }
+    },
+    {
+      "id": "2287",
+      "operator": "noord-zuid-alliantie-b-v",
+      "valid_from": "2024-10-11",
+      "valid_until": "2029-10-11",
+      "scope": ["house-banked"],
+      "sites": ["lucky7casino.nl"],
+      "register_url": "https://kansspelautoriteit.nl/kansspelwijzer/noord-zuid-alliantie-b-v",
+      "decision": {
+        "url": "https://kansspelautoriteit.nl/noord-zuid-alliantie-b-v",
+        "valid_from": "2024-10-11",
+        "valid_until": "2029-10-11"
+      }
+    },
+    {
+      "id": "2389",
+      "operator": "green-island-n-v",
+      "valid_from": "2024-10-15",
+      "valid_until": "2029-10-15",
+      "scope": ["house-banked"],
+      "sites": ["starcasino.nl"],
+      "register_url": "https://kansspelautoriteit.nl/kansspelwijzer/green-island-n-v",
+      "decision": {
+        "url": "https://kansspelautoriteit.nl/green-island-n-v",
+        "valid_from": "2024-10-15",
+        "valid_until": "2029-10-15"
+      }
+    },
+    {
+      "id": "2439",
+      "operator": "orange-gaming-b-v",
+      "valid_from": "2025-11-01",
+      "valid_until": "2030-11-01",
+      "scope": ["house-banked"],
+      "sites": ["winz.nl"],
+      "register_url": "https://kansspelautoriteit.nl/kansspelwijzer/orange-gaming-b-v",
+      "decision": {
+        "url": "https://kansspelautoriteit.nl/orange-gaming-b-v",
+        "valid_from": "2025-11-01",
+        "valid_until": "2030-11-01"
+      }
+    },
+    {
+      "id": "3485",
+      "operator": "godwits-limited",
+      "valid_from": "2025-07-08",
+      "valid_until": "2030-07-08",
+      "scope": ["house-banked"],
+      "sites": ["888.nl"],
+      "register_url": "https://kansspelautoriteit.nl/kansspelwijzer/godwits-limited",
+      "decision": {
+        "url": "https://kansspelautoriteit.nl/godwits-limited",
+        "valid_from": "2025-07-08",
+        "valid_until": "2030-07-08"
+      }
+    },
+    {
+      "id": "3598",
+      "operator": "hillside-new-media-malta-plc",
+      "valid_from": "2026-10-01",
+      "valid_until": "2031-10-01",
+      "scope": ["house-banked", "peer-to-peer"],
+      "sites": ["bet365.nl"],
+      "register_url": "https://kansspelautoriteit.nl/kansspelwijzer/hillside-new-media-malta-plc",
+      "decision": {
+        "url": "https://kansspelautoriteit.nl/hillside-plc",
+        "valid_from": "2026-10-01",
+        "valid_until": "2031-10-01"
+      }
+    },
+    {
+      "id": "3609",
+      "operator": "play-north-limited",
+      "valid_from": "2026-10-01",
+      "valid_until": "2031-10-01",
+      "scope": ["house-banked"],
+      "sites": ["kansino.nl"],
+      "register_url": "https://kansspelautoriteit.nl/kansspelwijzer/play-north-limited",
+      "decision": {
+        "url": "https://kansspelautoriteit.nl/play-north-ltd",
+        "valid_from": "2026-10-01",
+        "valid_until": "2031-10-01"
+      }
+    },
+    {
+      "id": "3621",
+      "operator": "toto-online-b-v-onderdeel-van-nederlandse-loterij",
+      "valid_from": "2021-10-01",
+      "valid_until": "2031-10-01",
+      "scope": ["house-banked", "peer-to-peer"],
+      "sites": ["casino.toto.nl", "winn-itt.nl"],
+      "register_url": "https://kansspelautoriteit.nl/kansspelwijzer/toto-online-b-v-onderdeel-van-nederlandse-loterij",
+      "decision": {
+        "url": "https://kansspelautoriteit.nl/vergunning-kansspelen-op-afstand-toto-online-b-v",
+        "valid_from": "2026-10-01",
+        "valid_until": "2031-10-01"
+      }
+    },
+    {
+      "id": "3627",
+      "operator": "holland-casino-n-v-250",
+      "valid_from": "2026-10-01",
+      "valid_until": "2031-10-01",
+      "scope": ["house-banked", "peer-to-peer"],
+      "sites": ["hollandcasino.nl"],
+      "register_url": "https://kansspelautoriteit.nl/kansspelwijzer/holland-casino-n-v-250",
+      "decision": {
+        "url": "https://kansspelautoriteit.nl/holland-casino-n-v",
+        "valid_from": "2026-10-01",
+        "valid_until": "2031-10-01"
+      }
+    },
+    {
+      "id": "3629",
+      "operator": "betent-b-v",
+      "valid_from": "2026-10-01",
+      "valid_until": "2031-10-01",
+      "scope": ["house-banked"],
+      "sites": ["betcity.nl"],
+      "register_url": "https://kansspelautoriteit.nl/kansspelwijzer/betent-b-v",
+      "decision": {
+        "url": "https://kansspelautoriteit.nl/betent-b-v",
+        "valid_from": "2026-10-01",
+        "valid_until": "2031-10-01"
+      }
+    },
+    {
+      "id": "3646",
+      "operator": "bingoal-nederland-b-v",
+      "valid_from": "2026-10-01",
+      "valid_until": "2031-10-01",
+      "scope": ["house-banked", "peer-to-peer"],
+      "sites": ["bingoal.nl"],
+      "register_url": "https://kansspelautoriteit.nl/kansspelwijzer/bingoal-nederland-b-v",
+      "decision": {
+        "url": "https://kansspelautoriteit.nl/bingoal-nederland-b-v",
+        "valid_from": "2026-10-01",
+        "valid_until": "2031-10-01"
+      }
+    },
+    {
+      "id": "3657",
+      "operator": "fpo-nederland-b-v",
+      "valid_from": "2026-10-01",
+      "valid_until": "2031-10-01",
+      "scope": ["house-banked"],
+      "sites": ["fairplaycasino.nl"],
+      "register_url": "https://kansspelautoriteit.nl/kansspelwijzer/fpo-nederland-b-v",
+      "decision": {
+        "url": "https://kansspelautoriteit.nl/fpo-nederland-b-v",
+        "valid_from": "2026-10-01",
+        "valid_until": "2031-10-01"
+      }
+    },
+    {
+      "id": "3661",
+      "operator": "nsus-malta-limited",
+      "valid_from": "2026-10-01",
+      "valid_until": "2031-10-01",
+      "scope": ["house-banked", "peer-to-peer"],
+      "sites": ["ggpoker.nl"],
+      "register_url": "https://kansspelautoriteit.nl/kansspelwijzer/nsus-malta-limited",
+      "decision": {
+        "url": "https://kansspelautoriteit.nl/nsus-malta-ltd",
+        "valid_from": "2026-10-01",
+        "valid_until": "2031-10-01"
+      }
+    },
+    {
+      "id": "3681",
+      "operator": "joi-gaming-limited",
+      "valid_from": "2026-11-20",
+      "valid_until": "2031-11-20",
+      "scope": ["house-banked"],
+      "sites": ["jacks.nl"],
+      "register_url": "https://kansspelautoriteit.nl/kansspelwijzer/joi-gaming-limited",
+      "decision": {
+        "url": "https://kansspelautoriteit.nl/joi-gaming-limited",
+        "valid_from": "2026-11-20",
+        "valid_until": "2031-11-20"
+      }
+    }
+  ]
+}

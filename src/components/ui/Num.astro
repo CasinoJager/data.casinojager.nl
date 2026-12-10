@@ -1,0 +1,14 @@
+---
+/** A count, or a dash when there is nothing to count. */
+import { number } from '@/core/format';
+import type { Locale } from '@/i18n';
+
+interface Props {
+  lang: Locale;
+  value: number | null | undefined;
+}
+
+const { lang, value } = Astro.props;
+---
+
+{value ? number(value, lang) : <span class="dash">–</span>}

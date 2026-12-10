@@ -1,0 +1,332 @@
+/*
+ * Tables. Real table markup, laid out as a grid so that column widths come from one
+ * `--cols` value per table and rows can turn into stacked blocks on a narrow screen.
+ */
+.table,
+.table thead,
+.table tbody {
+  display: block;
+  width: 100%;
+}
+
+.table tr {
+  padding: 0 var(--pad);
+  display: grid;
+  grid-template-columns: var(--cols);
+  gap: 12px;
+  align-items: center;
+}
+
+.table th,
+.table td {
+  min-width: 0;
+  padding: 0;
+  overflow: hidden;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.table thead tr {
+  height: 30px;
+  background: var(--fill);
+}
+
+.table th {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.table tbody tr {
+  min-height: var(--row);
+  border-top: 1px solid var(--line);
+}
+
+.table--tall {
+  --row: 36px;
+}
+
+.table--flush tbody tr:first-child {
+  border-top: 0;
+}
+
+.table .num {
+  text-align: right;
+}
+
+.table code {
+  color: var(--text-2);
+}
+
+.table .attention {
+  color: var(--attention);
+}
+
+.table .path {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.table .path a {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.table .path .icon-action {
+  width: 24px;
+  height: 24px;
+}
+
+/* Until the script takes over, only the first page of a paged table is shown. */
+@media (scripting: enabled) {
+  [data-page-size='25']:not([data-ready]) tbody tr:nth-child(n + 26) {
+    display: none;
+  }
+}
+
+.table .wrap {
+  padding-block: 6px;
+  overflow: visible;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.dash {
+  color: var(--faint);
+}
+
+.more {
+  color: var(--muted);
+}
+
+/* Sortable headers. The script turns the label into a button. */
+.table th button {
+  max-width: 100%;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+}
+
+.table th[aria-sort] {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.table th[aria-sort] button::after {
+  content: '';
+  width: 5px;
+  height: 5px;
+  margin-bottom: 2px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+
+.table th[aria-sort='ascending'] button::after {
+  margin: 3px 0 0;
+  transform: rotate(-135deg);
+}
+
+/* Filter bar, shown once the script that drives it has started */
+.tools {
+  padding: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.tools .field {
+  width: 220px;
+}
+
+.toggle {
+  height: 30px;
+  padding: 0 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: var(--radius-control);
+  background: var(--bg);
+  color: #3a3a40;
+  font-size: 12.5px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.toggle::before {
+  content: '';
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  box-shadow: inset 0 0 0 1.5px var(--faint);
+}
+
+.toggle[aria-pressed='true'] {
+  background: var(--here-tint);
+  color: var(--here-ink);
+}
+
+.toggle[aria-pressed='true']::before {
+  background: var(--here)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5 10 17 19 7'/%3E%3C/svg%3E")
+    center / 9px no-repeat;
+  box-shadow: none;
+}
+
+.tools__count {
+  margin-left: auto;
+  padding-right: 6px;
+  font-size: 12px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.pager {
+  padding: 6px 8px 6px var(--pad);
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 12px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.pager__pages {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.pager button,
+.pager__gap {
+  min-width: 28px;
+  height: 28px;
+  padding: 0 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-control);
+  color: var(--text-2);
+}
+
+.pager button[aria-current] {
+  background: var(--bg);
+  color: var(--text);
+  font-weight: 500;
+}
+
+.pager button:disabled {
+  color: var(--underline);
+  cursor: default;
+}
+
+/*
+ * Content column of medium width: a table that names a shorter set of columns uses it
+ * and leaves out the cells marked `c-wide`.
+ */
+@container main (min-width: 600px) and (max-width: 819px) {
+  .table--medium tr {
+    grid-template-columns: var(--cols-medium);
+  }
+
+  .table--medium .c-wide {
+    display: none;
+  }
+}
+
+/*
+ * Narrow content column: a table marked `table--cards` becomes a list of blocks.
+ * Each cell says what it is on a small screen: the title, a value beside it,
+ * a full-width line under it, or a short fact with its label.
+ */
+@container main (max-width: 599px) {
+  .table--cards thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .table--cards tbody tr {
+    padding: 8px var(--pad);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 1px 10px;
+  }
+
+  .table--cards tbody tr:first-child {
+    border-top: 0;
+  }
+
+  /* Ends the first line after the title and the value beside it. */
+  .table--cards tbody tr::before {
+    content: '';
+    order: 3;
+    flex: 0 0 100%;
+  }
+
+  .table--cards td {
+    order: 4;
+    font-size: 12px;
+    color: var(--muted);
+    text-align: left;
+  }
+
+  .table--cards td.c-title {
+    order: 1;
+    flex: 1 1 0;
+    font-size: inherit;
+    color: var(--text);
+  }
+
+  .table--cards td.c-aside {
+    order: 2;
+    flex: none;
+  }
+
+  .table--cards td.c-sub {
+    order: 3;
+    flex: 0 0 100%;
+    font-size: 12.5px;
+    color: var(--text-2);
+  }
+
+  .table--cards td.c-hide,
+  .table--cards td:has(> .dash:only-child) {
+    display: none;
+  }
+
+  .table--cards td[data-label]::after {
+    content: ' ' attr(data-label);
+  }
+
+  .table--cards .id {
+    font-size: 13px;
+  }
+
+  .tools .field {
+    flex: 1 1 100%;
+    width: auto;
+  }
+
+  .toggle {
+    height: 36px;
+    padding: 0 12px;
+    border-radius: 9px;
+    font-size: 13px;
+  }
+
+  .tools__count {
+    padding: 0 6px;
+  }
+}

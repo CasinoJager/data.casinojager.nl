@@ -1,0 +1,12 @@
+---
+/** A JSON text shown with line numbers. It is the published text, coloured, not a rewrite. */
+import { jsonLines } from '@/core/highlight';
+
+interface Props {
+  text: string;
+}
+
+const lines = jsonLines(Astro.props.text);
+---
+
+<div class="json">{lines.map((line) => <div class={`d${line.depth}`} set:html={line.html} />)}</div>

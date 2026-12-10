@@ -1,0 +1,110 @@
+---
+/** The JSON files: their paths, their conventions, and a real response to look at. */
+import DataTable from '@/components/data/DataTable.astro';
+import Code from '@/components/ui/Code.astro';
+import Json from '@/components/ui/Json.astro';
+import Kv from '@/components/ui/Kv.astro';
+import Panel from '@/components/ui/Panel.astro';
+import Row from '@/components/ui/Row.astro';
+import Title from '@/components/ui/Title.astro';
+import { recordFile } from '@/core/api';
+import { formatJson } from '@/core/json';
+import { files, pages } from '@/core/paths';
+import { breadcrumbs, publisher, webPage } from '@/core/structured';
+import { localeOf, localePaths, useMessages } from '@/i18n';
+import Page from '@/layouts/Page.astro';
+import { latestRelease, markets } from '@/markets';
+import { site } from '@/site';
+
+export const getStaticPaths = localePaths;
+
+const lang = localeOf(Astro.params.lang);
+const m = useMessages(lang);
+const a = m.api;
+const path = pages.project(lang, 'api');
+
+/** The examples are real: the first record of the first table, and a query that finds it. */
+const market = markets[0]!;
+const table = market.tables[0]!;
+const record = table.file.records[0]!;
+const example = files.record(market.id, table.id, record.id);
+const command = `curl -s ${site.origin}${files.table(market.id, table.id)} \\\n    | jq '.records[] | select(.id == "${record.id}")'`;
+---
+
+<Page
+  lang={lang}
+  title={a.title}
+  description={a.lead}
+  active="api"
+  json={files.index()}
+  structured={[...publisher(lang), webPage(lang, path, a.title, a.lead), breadcrumbs([{ text: a.title, href: path }])]}
+>
+  <Title title={a.title} lead={a.lead}>
+    <a class="button" slot="actions" href={files.index()}><code>index.json</code></a>
+  </Title>
+
+  <Panel title={a.paths} meta={a.pathsMeta}>
+    <DataTable lang={lang} label={a.paths} cols="34px minmax(0, 1.2fr) minmax(0, 1fr)">
+      <tr slot="head">
+        <th></th>
+        <th>{a.path}</th>
+        <th>{a.returns}</th>
+      </tr>
+      {
+        a.endpoints.map(([endpoint, returns]) => (
+          <tr>
+            <td class="c-hide"><code class="method">GET</code></td>
+            <td class="c-title"><code>{endpoint}</code></td>
+            <td class="c-sub text-2">{returns}</td>
+          </tr>
+        ))
+      }
+    </DataTable>
+  </Panel>
+
+  <div class="grid-2">
+    <div class="stack">
+      <Panel title={a.conventions}>
+        <Kv>
+          <Row label={a.rows.base}><code>{site.origin}</code></Row>
+          <Row label={a.rows.access[0]!}>{a.rows.access[1]}</Row>
+          <Row label={a.rows.ids[0]!}>{a.rows.ids[1]}</Row>
+          <Row label={a.rows.dates[0]!}><span>{a.rows.dates[1]} <code>{latestRelease}</code></span></Row>
+          <Row label={a.rows.terms[0]!}>{a.rows.terms[1]}</Row>
+          <Row label={a.rows.gaps[0]!}><span><code>null</code> {a.rows.gaps[1]}</span></Row>
+          <Row label={a.rows.versions[0]!}>
+            <span>{a.rows.versions[1]} <code>schema_version</code>. {a.rows.versions[2]}</span>
+          </Row>
+          <Row label={a.rows.licence[0]!}>
+            <span>{a.rows.licence[1]} <a class="link" href={pages.project(lang, 'cite')}>{a.rows.licence[2]}</a></span>
+          </Row>
+        </Kv>
+      </Panel>
+      <Panel title={a.agents}>
+        <Kv>
+          <Row label={a.agentsRows[0]![0]!}>
+            <span><a class="link" href="/llms.txt"><code>/llms.txt</code></a></span>
+            <span class="text-2">{a.agentsRows[0]![1]}</span>
+          </Row>
+          <Row label={a.agentsRows[1]![0]!}>
+            <span><code>{files.schema('{market}', '{table}')}</code></span>
+            <span class="text-2">{a.agentsRows[1]![1]}</span>
+          </Row>
+          <Row label={a.agentsRows[2]![0]!}>
+            <span><a class="link" href={site.repository}>{site.repository.replace('https://', '')}</a></span>
+            <span class="text-2">{a.agentsRows[2]![1]}</span>
+          </Row>
+        </Kv>
+      </Panel>
+    </div>
+    <div class="stack">
+      <Panel title={a.response}>
+        <a class="meta" slot="meta" href={example}><code>{example}</code></a>
+        <div class="panel__json"><Json text={formatJson(recordFile(market, table, record))} /></div>
+      </Panel>
+      <Panel title={a.quick} meta={a.quickMeta}>
+        <Code text={command} copyLabel={m.common.copy} />
+      </Panel>
+    </div>
+  </div>
+</Page>

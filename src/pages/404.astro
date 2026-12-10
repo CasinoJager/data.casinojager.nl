@@ -1,0 +1,56 @@
+---
+/**
+ * Shown for every address that has no page. `src/scripts/not-found.ts` adds the address
+ * that was asked for and puts its last part in the search field.
+ */
+import Icon from '@/components/ui/Icon.astro';
+import { number } from '@/core/format';
+import { pages } from '@/core/paths';
+import { defaultLocale, useMessages } from '@/i18n';
+import Page from '@/layouts/Page.astro';
+import { markets } from '@/markets';
+
+const lang = defaultLocale;
+const m = useMessages(lang);
+const n = m.notFound;
+const market = markets[0]!;
+const largest = market.tables.toSorted((a, b) => b.file.count - a.file.count)[0]!;
+---
+
+<Page lang={lang} title={n.title} description={n.text} scripts={['not-found']}>
+  <section class="panel">
+    <div class="lost">
+      <code class="muted">404</code>
+      <h1 class="h1">{n.title}</h1>
+      <p class="text-2" data-lost data-text={n.textPath}>{n.text}</p>
+    </div>
+    <form class="field lost__search" role="search" action={pages.search(lang)}>
+      <Icon name="search" />
+      <input type="search" name="q" placeholder={m.search.placeholder} aria-label={m.search.label} data-lost-query />
+    </form>
+    <p class="meta lost__try">{n.try}</p>
+    <ul class="rows rows--lined">
+      <li>
+        <a class="rows__link" href={pages.market(lang, market.id)}>
+          <Icon name="overview" />
+          <span>{n.overview(market.describe(lang).name)}</span>
+          <Icon name="chevron" size={14} />
+        </a>
+      </li>
+      <li>
+        <a class="rows__link" href={pages.table(lang, market.id, largest.id)}>
+          <Icon name={largest.icon} />
+          <span>{largest.describe(lang).name} · {number(largest.file.count, lang)}</span>
+          <Icon name="chevron" size={14} />
+        </a>
+      </li>
+      <li>
+        <a class="rows__link" href={pages.project(lang, 'releases')}>
+          <Icon name="releases" />
+          <span>{n.releases}</span>
+          <Icon name="chevron" size={14} />
+        </a>
+      </li>
+    </ul>
+  </section>
+</Page>
