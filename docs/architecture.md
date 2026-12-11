@@ -62,7 +62,8 @@ and the host serves it as `/about`.
 JSON has one address for both languages, beside the English page: field names are
 English and values are as recorded. Each language has a feed of releases, `/rss.xml` and
 `/nl/rss.xml`. `/404.html` is served for every unknown address. A script on it sends an address that was
-asked for with a slash at the end on to the page.
+asked for with a slash at the end on to the page. The folder of a market has an `index.html`
+that does the same, so that `/{market}/` is not answered with `index.json`.
 
 All addresses are built by `pages` and `files` in `src/core/paths.ts`. A page that exists
 in both languages is one file in `src/pages/[...lang]/`; the `lang` parameter is left out
