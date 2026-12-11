@@ -121,8 +121,8 @@ between inline elements, because that could change what is rendered.
 - Market-specific code stays in the market's folder. `src/core/`, `src/components/` and
   `src/pages/` must work for any market that follows `src/core/market.ts`.
 - Addresses are built with `pages` and `files` from `src/core/paths.ts`, never by hand.
-  English pages sit at the root and Dutch pages under `/nl/`; JSON has one address for
-  both, beside the English page.
+  English pages sit at the root and Dutch pages under `/nl`; the address of a page has no
+  slash at the end. JSON has one address for both, beside the English page.
 - Code, comments, documentation and commit messages are in English.
 
 ## Not in this repository

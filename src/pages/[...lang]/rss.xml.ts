@@ -20,6 +20,8 @@ export const GET: APIRoute = ({ params }) => {
     title: m.feed.title,
     description: m.feed.description,
     site: page,
+    // Addresses of pages have no slash at the end.
+    trailingSlash: false,
     xmlns: { atom: 'http://www.w3.org/2005/Atom' },
     customData: `<language>${lang}</language><atom:link href="${site.origin + files.feed(lang)}" rel="self" type="application/rss+xml"/>`,
     items: releaseNotes().map((release) => ({

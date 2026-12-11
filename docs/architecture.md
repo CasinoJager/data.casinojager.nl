@@ -49,17 +49,20 @@ changes. See [extending.md](extending.md).
 | Page | JSON |
 | --- | --- |
 | `/` | `/index.json` |
-| `/{market}/` | `/{market}/index.json` |
-| `/{market}/{table}/` | `/{market}/{table}.json`, `/{market}/{table}.schema.json` |
-| `/{market}/{table}/{id}/` | `/{market}/{table}/{id}.json` |
-| `/releases/` | `/releases.json`, `/releases/{date}/{market}/{table}.json` |
-| `/search/` | `/search.json` |
-| `/about/`, `/api/`, `/cite/`, `/legal/` | |
+| `/{market}` | `/{market}/index.json` |
+| `/{market}/{table}` | `/{market}/{table}.json`, `/{market}/{table}.schema.json` |
+| `/{market}/{table}/{id}` | `/{market}/{table}/{id}.json` |
+| `/releases` | `/releases.json`, `/releases/{date}/{market}/{table}.json` |
+| `/search` | `/search.json` |
+| `/about`, `/api`, `/cite`, `/legal` | |
 
-English pages sit at the root. The Dutch page of each is the same address under `/nl/`.
+English pages sit at the root. The Dutch page of each is the same address under `/nl`.
+The address of a page has no slash at the end: a page is built as one file, `about.html`,
+and the host serves it as `/about`.
 JSON has one address for both languages, beside the English page: field names are
 English and values are as recorded. Each language has a feed of releases, `/rss.xml` and
-`/nl/rss.xml`. `/404.html` is served for every unknown address.
+`/nl/rss.xml`. `/404.html` is served for every unknown address. A script on it sends an address that was
+asked for with a slash at the end on to the page.
 
 All addresses are built by `pages` and `files` in `src/core/paths.ts`. A page that exists
 in both languages is one file in `src/pages/[...lang]/`; the `lang` parameter is left out

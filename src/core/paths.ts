@@ -1,12 +1,13 @@
 /**
- * Every address on the site. English pages sit at the root and Dutch pages under /nl/.
- * JSON has one address for both, beside the English page: /online-casino/sites/betmgm.nl/
- * and /nl/online-casino/sites/betmgm.nl/ share /online-casino/sites/betmgm.nl.json.
+ * Every address on the site. English pages sit at the root and Dutch pages under /nl; the
+ * address of a page has no slash at the end. JSON has one address for both, beside the
+ * English page: /online-casino/sites/betmgm.nl and /nl/online-casino/sites/betmgm.nl
+ * share /online-casino/sites/betmgm.nl.json.
  */
 import { defaultLocale, locales, type Locale } from '@/i18n';
 
 const prefix = (lang: Locale) => (lang === defaultLocale ? '' : `/${lang}`);
-const page = (lang: Locale, ...parts: string[]) => `${prefix(lang)}/${parts.map((part) => `${part}/`).join('')}`;
+const page = (lang: Locale, ...parts: string[]) => [prefix(lang), ...parts].join('/') || '/';
 
 export const pages = {
   home: (lang: Locale) => page(lang),
@@ -36,12 +37,18 @@ export type ProjectPage = (typeof projectPages)[number];
 /** Top-level names a market can never use as its id. */
 export const reserved: string[] = [...locales, 'releases', 'search', 'index', '404', 'assets', ...projectPages];
 
-const languagePrefix = new RegExp(`^/(?:${locales.join('|')})(?=/)`);
+/**
+ * The address a page is published at. A build puts the name of the page's file in
+ * `Astro.url` (`/about.html`, `/index.html`); the development server gives the address.
+ */
+export const address = (pathname: string) => pathname.replace(/\.html$/, '').replace(/\/index$/, '') || '/';
+
+const languagePrefix = new RegExp(`^/(?:${locales.join('|')})(?=/|$)`);
 
 /** The same page in another language: only the language prefix differs. */
 export function translate(pathname: string, lang: Locale): string {
-  return prefix(lang) + pathname.replace(languagePrefix, '');
+  return prefix(lang) + pathname.replace(languagePrefix, '').replace(/^\/$/, '') || '/';
 }
 
 /** The page shown for an address that does not exist. It has no language of its own. */
-export const isNotFound = (pathname: string) => /^\/404(?:\.html|\/)?$/.test(pathname);
+export const isNotFound = (pathname: string) => address(pathname) === '/404';

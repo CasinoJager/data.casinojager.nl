@@ -7,7 +7,7 @@ import '@/styles/global.css';
 import social from '@/assets/social.png';
 import inter from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
 import { formatJson } from '@/core/json';
-import { files, isNotFound, translate } from '@/core/paths';
+import { address, files, isNotFound, translate } from '@/core/paths';
 import { assertSelfContained } from '@/core/structured';
 import { defaultLocale, locales, useMessages, type Locale } from '@/i18n';
 import { site } from '@/site';
@@ -27,8 +27,8 @@ export interface Props {
 }
 
 const { lang, title, description, json, structured = [], scripts, noindex = false } = Astro.props;
-assertSelfContained(structured, Astro.url.pathname);
-const path = Astro.url.pathname;
+const path = address(Astro.url.pathname);
+assertSelfContained(structured, path);
 const url = (target: string) => site.origin + target;
 const fullTitle = title === site.name ? title : `${title} · ${site.name}`;
 const linked = !noindex && !isNotFound(path);

@@ -22,7 +22,7 @@ export function GET() {
     '- This site is not the register of the Kansspelautoriteit (Ksa). A record shows what public sources stated when its release was made. For the present status of a licence, check the register.',
     '- Table files have the shape `{ schema_version, market, table, release, count, records }`.',
     '- Record files have the shape `{ schema_version, market, table, release, record }`.',
-    '- Pages exist in English (at the root) and Dutch (under `/nl/`). JSON has one address for both, beside the English page; its field names and names are English.',
+    '- Pages exist in English (at the root) and Dutch (under `/nl`). JSON has one address for both, beside the English page; its field names and names are English.',
     '',
     '## Start here',
     '',

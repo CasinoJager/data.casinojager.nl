@@ -3,7 +3,7 @@
  * Links to the same page in each language. The 404 page has no other language, so there
  * they lead home. `src/scripts/language.ts` remembers the one that was followed.
  */
-import { isNotFound, pages, translate } from '@/core/paths';
+import { address, isNotFound, pages, translate } from '@/core/paths';
 import { locales, type Locale } from '@/i18n';
 
 interface Props {
@@ -13,7 +13,7 @@ interface Props {
 }
 
 const { lang, names = false } = Astro.props;
-const path = Astro.url.pathname;
+const path = address(Astro.url.pathname);
 const label = { en: 'English', nl: 'Nederlands' };
 ---
 

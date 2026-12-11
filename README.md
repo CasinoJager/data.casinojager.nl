@@ -76,7 +76,7 @@ Fixes appear in the next release; a release does not change after its date.
 
 - The data under `data/` and the texts of the site: [CC BY 4.0](LICENSE-DATA.md).
   Credit "CasinoJager Data" with the release date; [CITATION.cff](CITATION.cff) and the
-  [Cite and reuse](https://data.casinojager.nl/cite/) page have ready formats.
+  [Cite and reuse](https://data.casinojager.nl/cite) page have ready formats.
 - The code: [MIT](LICENSE).
 - Names of operators, sites and payment methods, and the CasinoJager name and logo,
   belong to their owners and are not covered by these licences.

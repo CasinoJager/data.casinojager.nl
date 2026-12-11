@@ -24,18 +24,19 @@ const assetName = (asset) => `${ASSETS}/${asset.names.some((name) => name.endsWi
 
 export default defineConfig({
   site: SITE,
-  trailingSlash: 'always',
+  // A page is built as one file, about.html, and its address has no slash at the end: /about.
+  trailingSlash: 'never',
   // The whitespace of the source is kept; `formatOutput` re-flows it into tidy pages.
   compressHTML: false,
   devToolbar: { enabled: false },
 
   // Styles are one file that every page links, so it is downloaded once and cached.
-  build: { inlineStylesheets: 'never', assets: ASSETS },
+  build: { format: 'file', inlineStylesheets: 'never', assets: ASSETS },
 
   i18n: {
     locales: ['en', 'nl'],
     defaultLocale: 'en',
-    // English pages sit at the root, Dutch pages under /nl/.
+    // English pages sit at the root, Dutch pages under /nl.
     routing: { prefixDefaultLocale: false },
   },
 
@@ -43,7 +44,7 @@ export default defineConfig({
     sitemap({
       i18n: { defaultLocale: 'en', locales: { en: 'en', nl: 'nl' } },
       namespaces: { news: false, image: false, video: false },
-      filter: (page) => !page.includes('/search/'),
+      filter: (page) => !page.endsWith('/search'),
     }),
     formatOutput(),
   ],
