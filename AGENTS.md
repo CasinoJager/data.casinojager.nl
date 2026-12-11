@@ -40,6 +40,7 @@ cannot verify.
 | `src/styles/` | Global CSS, published as one file. `tokens.css` holds every colour and size. |
 | `src/scripts/` | Small scripts, loaded at the end of `<body>`. |
 | `src/integrations/format-output.ts` | Formats the built pages, sitemaps and feeds. |
+| `src/integrations/folder-pages.ts` | Copies a page into its folder when the folder holds an `index.json`. |
 
 [docs/architecture.md](docs/architecture.md) explains how these fit together;
 [docs/extending.md](docs/extending.md) has step-by-step recipes.

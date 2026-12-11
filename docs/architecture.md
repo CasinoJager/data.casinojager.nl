@@ -64,6 +64,12 @@ English and values are as recorded. Each language has a feed of releases, `/rss.
 `/nl/rss.xml`. `/404.html` is served for every unknown address. A script on it sends an address that was
 asked for with a slash at the end on to the page.
 
+One address with a slash does not reach that script. The folder of a market holds
+`index.json`, and the host answers `/{market}/` with the index file of the folder. So the
+build copies the page of a market into its folder as `index.html`
+(`src/integrations/folder-pages.ts`): `/{market}/` shows the same page, and its canonical
+address is `/{market}`.
+
 All addresses are built by `pages` and `files` in `src/core/paths.ts`. A page that exists
 in both languages is one file in `src/pages/[...lang]/`; the `lang` parameter is left out
 for English, and `localeOf` and `localeParam` in `src/i18n/index.ts` convert between the

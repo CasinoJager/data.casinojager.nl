@@ -2,6 +2,7 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import { basename } from 'node:path';
+import folderPages from './src/integrations/folder-pages.ts';
 import formatOutput from './src/integrations/format-output.ts';
 
 const SITE = 'https://data.casinojager.nl';
@@ -47,6 +48,8 @@ export default defineConfig({
       filter: (page) => !page.endsWith('/search'),
     }),
     formatOutput(),
+    // After formatting, so a folder gets the page as it is published.
+    folderPages(),
   ],
 
   vite: {
