@@ -61,14 +61,13 @@ The address of a page has no slash at the end: a page is built as one file, `abo
 and the host serves it as `/about`.
 JSON has one address for both languages, beside the English page: field names are
 English and values are as recorded. Each language has a feed of releases, `/rss.xml` and
-`/nl/rss.xml`. `/404.html` is served for every unknown address. A script on it sends an address that was
-asked for with a slash at the end on to the page.
+`/nl/rss.xml`. `/404.html` is served for every unknown address.
 
-One address with a slash does not reach that script. The folder of a market holds
-`index.json`, and the host answers `/{market}/` with the index file of the folder. So the
-build copies the page of a market into its folder as `index.html`
-(`src/integrations/folder-pages.ts`): `/{market}/` shows the same page, and its canonical
-address is `/{market}`.
+The host has no redirects, and for an address with a slash it looks for the index file
+of a folder: `/about/` would not be found and `/{market}/` would show `index.json`. So the
+build copies every page into a folder of its name as `index.html`
+(`src/integrations/folder-pages.ts`). `/about/` shows the same page as `/about`; its
+canonical address, the sitemap and every link name the address without the slash.
 
 All addresses are built by `pages` and `files` in `src/core/paths.ts`. A page that exists
 in both languages is one file in `src/pages/[...lang]/`; the `lang` parameter is left out
